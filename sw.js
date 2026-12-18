@@ -1,5 +1,5 @@
 // Daddy Keen's Lawn Calendar - service worker: keeps an offline copy of the app.
-const CACHE = 'dkl-v4';
+const CACHE = 'dkl-v6';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/icon-maskable-512.png', 'icons/icon-maskable-192.png',
   ...['amino','asn','asr','boost','charger','grub','humic','iron','liqn','nurture','restore','root','starter','wetter'].map(k => `img/${k}.jpg`)];
 
