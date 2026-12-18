@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daddy Keen's Lawn Calendar</title>
+<meta name="claude:search" content="A phone-friendly lawn care calendar that follows the NZ Lawn Addicts yearly application guide. It shows the next product application, scaled amounts for your lawn size, when and how much to water in, a tickable year list, and a products page describing each feed with a photo, a mixing calculator and colour palettes. Like a lawn feeding planner.">
+<meta name="theme-color" content="#1f4d2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lawn">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f2,#0f1a12);--card:light-dark(#fff,#18261b);--ink:light-dark(#142016,#e9f1e6);--mute:light-dark(#5a6b5c,#9db09f);--deep:#1f4d2b;--grass:#4f9d3a;--acc:#ffcf3f;--onacc:#2b2200;--blade:#8cc96a;--fig:#d8ebd0;--line:light-dark(#dde5d6,#2a3b2d);--water:light-dark(#1f6fb8,#6fb6ff);--soft:light-dark(#eaf3e3,#22382a);--waterbg:light-dark(#e8f2fb,#13283a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+#v-cal,#v-mix,#v-prod,#v-set{will-change:transform}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:10px;border:0;padding:0 16px;font-weight:600;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff;padding:22px 0 70px;position:relative;overflow:hidden}
+header h1{font-size:40px}
+header p{margin:4px 0 0;color:rgb(255 255 255/.78)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tabs a{min-height:40px;display:inline-flex;align-items:center;padding:0 13px;border-radius:999px;color:#fff;text-decoration:none;font-weight:600;border:2px solid rgb(255 255 255/.35)}
+.tabs a[aria-current=page]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+header .wrap{position:relative}
+.tabs .mower{position:absolute;left:auto;right:16px;bottom:-15px;width:552px;height:120px;color:var(--fig);pointer-events:none}
+@media(max-width:700px){.tabs .mower{width:396px;height:86px;bottom:-11px}}
+@media(max-width:560px){header .wrap{padding-bottom:44px}.tabs .mower{width:276px;height:60px;bottom:-4px}}
+@media(max-width:400px){header .wrap{padding-bottom:44px}.tabs .mower{width:239px;height:52px;right:16px;bottom:-4px}.tabs a{padding:0 11px;font-size:15px}}
+
+.gear{position:absolute;top:0;right:16px;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;border:2px solid rgb(255 255 255/.35)}
+.gear svg{position:static;width:24px;height:24px}
+.gear[aria-current=page]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+header h1{padding-right:56px}
+header svg{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:48px}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Daddy Keen's<br>Lawn Calendar</h1>
+    <p id="sub">NZ Lawn Addicts application guide</p>
+    <nav class="tabs" aria-label="Views"><a href="#calendar" id="t-cal">Calendar</a><a href="#mix" id="t-mix">Mix</a><a href="#products" id="t-prod">Products</a><svg class="mower" viewBox="-200 0 414 90" role="img" aria-label="Lawn mower cutting grass">
+      <linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="var(--blade)" stop-opacity="0"/><stop offset=".45" stop-color="var(--blade)"/><stop offset=".89" stop-color="var(--blade)"/><stop offset="1" stop-color="var(--blade)" stop-opacity="0"/></linearGradient><mask id="tailm" maskUnits="userSpaceOnUse" x="-200" y="0" width="414" height="90"><rect x="-200" y="0" width="234" height="90" fill="url(#fadeW)"/></mask><linearGradient id="fadeW" gradientUnits="userSpaceOnUse" x1="-200" x2="34"><stop offset="0.000" stop-color="#fff" stop-opacity="0"/><stop offset="0.709" stop-color="#fff" stop-opacity="1"/><stop offset="0.923" stop-color="#fff" stop-opacity="1"/><stop offset="1.000" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="gc"><rect x="-200" y="30" width="234" height="60"/></clipPath><g mask="url(#tailm)"><g clip-path="url(#gc)" fill="var(--blade)" opacity=".8"><g><animateTransform attributeName="transform" type="translate" values="0 0;-30 0" dur="1.0s" repeatCount="indefinite"/><g transform="translate(0 87)"><g><animateTransform attributeName="transform" type="skewX" values="-3;3;-3" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/><g transform="translate(0 -87)"><path d="M-200.0 87 Q-199.4 83.8 -199.5 81.2 Q-198.9 84.1 -198.1 87 Z"/><path d="M-197.7 87 Q-197.0 83.4 -197.0 80.5 Q-196.4 83.7 -195.6 87 Z"/><path d="M-195.0 87 Q-193.6 83.7 -192.6 80.9 Q-193.1 84.0 -192.8 87 Z"/><path d="M-192.5 87 Q-191.7 83.6 -191.7 80.8 Q-191.0 83.9 -190.0 87 Z"/><path d="M-190.0 87 Q-189.0 83.8 -188.4 81.2 Q-188.6 84.1 -188.1 87 Z"/><path d="M-187.3 87 Q-186.4 83.3 -186.3 80.3 Q-185.8 83.7 -184.8 87 Z"/><path d="M-184.8 87 Q-183.9 83.4 -183.6 80.5 Q-183.4 83.7 -182.7 87 Z"/><path d="M-182.4 87 Q-181.6 84.2 -181.6 82.0 Q-180.9 84.5 -179.8 87 Z"/><path d="M-179.9 87 Q-178.5 83.7 -177.5 81.1 Q-178.0 84.0 -177.6 87 Z"/><path d="M-176.9 87 Q-176.0 83.9 -176.1 81.3 Q-175.4 84.1 -174.3 87 Z"/><path d="M-174.6 87 Q-173.4 83.4 -172.9 80.4 Q-172.8 83.7 -172.0 87 Z"/><path d="M-171.7 87 Q-171.3 83.5 -171.7 80.7 Q-170.8 83.8 -169.9 87 Z"/><path d="M-170.0 87 Q-169.4 83.8 -169.5 81.2 Q-168.9 84.1 -168.1 87 Z"/><path d="M-167.7 87 Q-167.0 83.4 -167.0 80.5 Q-166.4 83.7 -165.6 87 Z"/><path d="M-165.0 87 Q-163.6 83.7 -162.6 80.9 Q-163.1 84.0 -162.8 87 Z"/><path d="M-162.5 87 Q-161.7 83.6 -161.7 80.8 Q-161.0 83.9 -160.0 87 Z"/><path d="M-160.0 87 Q-159.0 83.8 -158.4 81.2 Q-158.6 84.1 -158.1 87 Z"/><path d="M-157.3 87 Q-156.4 83.3 -156.3 80.3 Q-155.8 83.7 -154.8 87 Z"/><path d="M-154.8 87 Q-153.9 83.4 -153.6 80.5 Q-153.4 83.7 -152.7 87 Z"/><path d="M-152.4 87 Q-151.6 84.2 -151.6 82.0 Q-150.9 84.5 -149.8 87 Z"/><path d="M-149.9 87 Q-148.5 83.7 -147.5 81.1 Q-148.0 84.0 -147.6 87 Z"/><path d="M-146.9 87 Q-146.0 83.9 -146.1 81.3 Q-145.4 84.1 -144.3 87 Z"/><path d="M-144.6 87 Q-143.4 83.4 -142.9 80.4 Q-142.8 83.7 -142.0 87 Z"/><path d="M-141.7 87 Q-141.3 83.5 -141.7 80.7 Q-140.8 83.8 -139.9 87 Z"/><path d="M-140.0 87 Q-139.4 83.8 -139.5 81.2 Q-138.9 84.1 -138.1 87 Z"/><path d="M-137.7 87 Q-137.0 83.4 -137.0 80.5 Q-136.4 83.7 -135.6 87 Z"/><path d="M-135.0 87 Q-133.6 83.7 -132.6 80.9 Q-133.1 84.0 -132.8 87 Z"/><path d="M-132.5 87 Q-131.7 83.6 -131.7 80.8 Q-131.0 83.9 -130.0 87 Z"/><path d="M-130.0 87 Q-129.0 83.8 -128.4 81.2 Q-128.6 84.1 -128.1 87 Z"/><path d="M-127.3 87 Q-126.4 83.3 -126.3 80.3 Q-125.8 83.7 -124.8 87 Z"/><path d="M-124.8 87 Q-123.9 83.4 -123.6 80.5 Q-123.4 83.7 -122.7 87 Z"/><path d="M-122.4 87 Q-121.6 84.2 -121.6 82.0 Q-120.9 84.5 -119.8 87 Z"/><path d="M-119.9 87 Q-118.5 83.7 -117.5 81.1 Q-118.0 84.0 -117.6 87 Z"/><path d="M-116.9 87 Q-116.0 83.9 -116.1 81.3 Q-115.4 84.1 -114.3 87 Z"/><path d="M-114.6 87 Q-113.4 83.4 -112.9 80.4 Q-112.8 83.7 -112.0 87 Z"/><path d="M-111.7 87 Q-111.3 83.5 -111.7 80.7 Q-110.8 83.8 -109.9 87 Z"/><path d="M-110.0 87 Q-109.4 83.8 -109.5 81.2 Q-108.9 84.1 -108.1 87 Z"/><path d="M-107.7 87 Q-107.0 83.4 -107.0 80.5 Q-106.4 83.7 -105.6 87 Z"/><path d="M-105.0 87 Q-103.6 83.7 -102.6 80.9 Q-103.1 84.0 -102.8 87 Z"/><path d="M-102.5 87 Q-101.7 83.6 -101.7 80.8 Q-101.0 83.9 -100.0 87 Z"/><path d="M-100.0 87 Q-99.0 83.8 -98.4 81.2 Q-98.6 84.1 -98.1 87 Z"/><path d="M-97.3 87 Q-96.4 83.3 -96.3 80.3 Q-95.8 83.7 -94.8 87 Z"/><path d="M-94.8 87 Q-93.9 83.4 -93.6 80.5 Q-93.4 83.7 -92.7 87 Z"/><path d="M-92.4 87 Q-91.6 84.2 -91.6 82.0 Q-90.9 84.5 -89.8 87 Z"/><path d="M-89.9 87 Q-88.5 83.7 -87.5 81.1 Q-88.0 84.0 -87.6 87 Z"/><path d="M-86.9 87 Q-86.0 83.9 -86.1 81.3 Q-85.4 84.1 -84.3 87 Z"/><path d="M-84.6 87 Q-83.4 83.4 -82.9 80.4 Q-82.8 83.7 -82.0 87 Z"/><path d="M-81.7 87 Q-81.3 83.5 -81.7 80.7 Q-80.8 83.8 -79.9 87 Z"/><path d="M-80.0 87 Q-79.4 83.8 -79.5 81.2 Q-78.9 84.1 -78.1 87 Z"/><path d="M-77.7 87 Q-77.0 83.4 -77.0 80.5 Q-76.4 83.7 -75.6 87 Z"/><path d="M-75.0 87 Q-73.6 83.7 -72.6 80.9 Q-73.1 84.0 -72.8 87 Z"/><path d="M-72.5 87 Q-71.7 83.6 -71.7 80.8 Q-71.0 83.9 -70.0 87 Z"/><path d="M-70.0 87 Q-69.0 83.8 -68.4 81.2 Q-68.6 84.1 -68.1 87 Z"/><path d="M-67.3 87 Q-66.4 83.3 -66.3 80.3 Q-65.8 83.7 -64.8 87 Z"/><path d="M-64.8 87 Q-63.9 83.4 -63.6 80.5 Q-63.4 83.7 -62.7 87 Z"/><path d="M-62.4 87 Q-61.6 84.2 -61.6 82.0 Q-60.9 84.5 -59.8 87 Z"/><path d="M-59.9 87 Q-58.5 83.7 -57.5 81.1 Q-58.0 84.0 -57.6 87 Z"/><path d="M-56.9 87 Q-56.0 83.9 -56.1 81.3 Q-55.4 84.1 -54.3 87 Z"/><path d="M-54.6 87 Q-53.4 83.4 -52.9 80.4 Q-52.8 83.7 -52.0 87 Z"/><path d="M-51.7 87 Q-51.3 83.5 -51.7 80.7 Q-50.8 83.8 -49.9 87 Z"/><path d="M-50.0 87 Q-49.4 83.8 -49.5 81.2 Q-48.9 84.1 -48.1 87 Z"/><path d="M-47.7 87 Q-47.0 83.4 -47.0 80.5 Q-46.4 83.7 -45.6 87 Z"/><path d="M-45.0 87 Q-43.6 83.7 -42.6 80.9 Q-43.1 84.0 -42.8 87 Z"/><path d="M-42.5 87 Q-41.7 83.6 -41.7 80.8 Q-41.0 83.9 -40.0 87 Z"/><path d="M-40.0 87 Q-39.0 83.8 -38.4 81.2 Q-38.6 84.1 -38.1 87 Z"/><path d="M-37.3 87 Q-36.4 83.3 -36.3 80.3 Q-35.8 83.7 -34.8 87 Z"/><path d="M-34.8 87 Q-33.9 83.4 -33.6 80.5 Q-33.4 83.7 -32.7 87 Z"/><path d="M-32.4 87 Q-31.6 84.2 -31.6 82.0 Q-30.9 84.5 -29.8 87 Z"/><path d="M-29.9 87 Q-28.5 83.7 -27.5 81.1 Q-28.0 84.0 -27.6 87 Z"/><path d="M-26.9 87 Q-26.0 83.9 -26.1 81.3 Q-25.4 84.1 -24.3 87 Z"/><path d="M-24.6 87 Q-23.4 83.4 -22.9 80.4 Q-22.8 83.7 -22.0 87 Z"/><path d="M-21.7 87 Q-21.3 83.5 -21.7 80.7 Q-20.8 83.8 -19.9 87 Z"/><path d="M-20.0 87 Q-19.4 83.8 -19.5 81.2 Q-18.9 84.1 -18.1 87 Z"/><path d="M-17.7 87 Q-17.0 83.4 -17.0 80.5 Q-16.4 83.7 -15.6 87 Z"/><path d="M-15.0 87 Q-13.6 83.7 -12.6 80.9 Q-13.1 84.0 -12.8 87 Z"/><path d="M-12.5 87 Q-11.7 83.6 -11.7 80.8 Q-11.0 83.9 -10.0 87 Z"/><path d="M-10.0 87 Q-9.0 83.8 -8.4 81.2 Q-8.6 84.1 -8.1 87 Z"/><path d="M-7.3 87 Q-6.4 83.3 -6.3 80.3 Q-5.8 83.7 -4.8 87 Z"/><path d="M-4.8 87 Q-3.9 83.4 -3.6 80.5 Q-3.4 83.7 -2.7 87 Z"/><path d="M-2.4 87 Q-1.6 84.2 -1.6 82.0 Q-0.9 84.5 0.2 87 Z"/><path d="M0.1 87 Q1.5 83.7 2.5 81.1 Q2.0 84.0 2.4 87 Z"/><path d="M3.1 87 Q4.0 83.9 3.9 81.3 Q4.6 84.1 5.7 87 Z"/><path d="M5.4 87 Q6.6 83.4 7.1 80.4 Q7.2 83.7 8.0 87 Z"/><path d="M8.3 87 Q8.7 83.5 8.3 80.7 Q9.2 83.8 10.1 87 Z"/><path d="M10.0 87 Q10.6 83.8 10.5 81.2 Q11.1 84.1 11.9 87 Z"/><path d="M12.3 87 Q13.0 83.4 13.0 80.5 Q13.6 83.7 14.4 87 Z"/><path d="M15.0 87 Q16.4 83.7 17.4 80.9 Q16.9 84.0 17.2 87 Z"/><path d="M17.5 87 Q18.3 83.6 18.3 80.8 Q19.0 83.9 20.0 87 Z"/><path d="M20.0 87 Q21.0 83.8 21.6 81.2 Q21.4 84.1 21.9 87 Z"/><path d="M22.7 87 Q23.6 83.3 23.7 80.3 Q24.2 83.7 25.2 87 Z"/><path d="M25.2 87 Q26.1 83.4 26.4 80.5 Q26.6 83.7 27.3 87 Z"/><path d="M27.6 87 Q28.4 84.2 28.4 82.0 Q29.1 84.5 30.2 87 Z"/><path d="M30.1 87 Q31.5 83.7 32.5 81.1 Q32.0 84.0 32.4 87 Z"/><path d="M33.1 87 Q34.0 83.9 33.9 81.3 Q34.6 84.1 35.7 87 Z"/><path d="M35.4 87 Q36.6 83.4 37.1 80.4 Q37.2 83.7 38.0 87 Z"/><path d="M38.3 87 Q38.7 83.5 38.3 80.7 Q39.2 83.8 40.1 87 Z"/><path d="M40.0 87 Q40.6 83.8 40.5 81.2 Q41.1 84.1 41.9 87 Z"/><path d="M42.3 87 Q43.0 83.4 43.0 80.5 Q43.6 83.7 44.4 87 Z"/><path d="M45.0 87 Q46.4 83.7 47.4 80.9 Q46.9 84.0 47.2 87 Z"/><path d="M47.5 87 Q48.3 83.6 48.3 80.8 Q49.0 83.9 50.0 87 Z"/><path d="M50.0 87 Q51.0 83.8 51.6 81.2 Q51.4 84.1 51.9 87 Z"/><path d="M52.7 87 Q53.6 83.3 53.7 80.3 Q54.2 83.7 55.2 87 Z"/><path d="M55.2 87 Q56.1 83.4 56.4 80.5 Q56.6 83.7 57.3 87 Z"/><path d="M57.6 87 Q58.4 84.2 58.4 82.0 Q59.1 84.5 60.2 87 Z"/><path d="M60.1 87 Q61.5 83.7 62.5 81.1 Q62.0 84.0 62.4 87 Z"/><path d="M63.1 87 Q64.0 83.9 63.9 81.3 Q64.6 84.1 65.7 87 Z"/><path d="M65.4 87 Q66.6 83.4 67.1 80.4 Q67.2 83.7 68.0 87 Z"/><path d="M68.3 87 Q68.7 83.5 68.3 80.7 Q69.2 83.8 70.1 87 Z"/></g></g></g></g></g></g><clipPath id="gu"><rect x="14" y="30" width="70" height="60"/></clipPath><g mask="url(#underm)"><g clip-path="url(#gu)" fill="var(--blade)" opacity="0.9"><g><animateTransform attributeName="transform" type="translate" values="0 0;-30 0" dur="1.0s" repeatCount="indefinite"/><g transform="translate(0 87)"><g><animateTransform attributeName="transform" type="skewX" values="-4;4;-4" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/><g transform="translate(0 -87)"><path d="M14.0 87 Q14.5 82.1 14.3 78.0 Q15.1 82.5 16.1 87 Z"/><path d="M16.1 87 Q16.5 82.9 16.1 79.6 Q17.1 83.3 18.1 87 Z"/><path d="M18.5 87 Q19.6 83.1 20.3 79.9 Q20.0 83.4 20.3 87 Z"/><path d="M20.7 87 Q21.6 83.0 21.8 79.7 Q22.2 83.4 23.1 87 Z"/><path d="M22.9 87 Q24.2 82.3 25.1 78.4 Q24.6 82.7 24.8 87 Z"/><path d="M25.6 87 Q26.9 82.4 27.6 78.7 Q27.4 82.9 27.9 87 Z"/><path d="M28.0 87 Q28.5 83.3 28.3 80.2 Q29.0 83.6 29.9 87 Z"/><path d="M30.1 87 Q30.8 83.2 30.7 80.1 Q31.4 83.5 32.3 87 Z"/><path d="M32.7 87 Q33.9 82.1 34.7 78.1 Q34.3 82.6 34.6 87 Z"/><path d="M35.4 87 Q35.9 83.1 35.6 79.9 Q36.4 83.5 37.4 87 Z"/><path d="M37.8 87 Q38.5 83.3 38.4 80.4 Q39.1 83.7 40.0 87 Z"/><path d="M40.5 87 Q41.3 82.8 41.5 79.3 Q41.9 83.2 42.6 87 Z"/><path d="M42.6 87 Q44.0 82.0 45.0 77.9 Q44.5 82.4 45.0 87 Z"/><path d="M44.0 87 Q44.5 82.1 44.3 78.0 Q45.1 82.5 46.1 87 Z"/><path d="M46.1 87 Q46.5 82.9 46.1 79.6 Q47.1 83.3 48.1 87 Z"/><path d="M48.5 87 Q49.6 83.1 50.3 79.9 Q50.0 83.4 50.3 87 Z"/><path d="M50.7 87 Q51.6 83.0 51.8 79.7 Q52.2 83.4 53.1 87 Z"/><path d="M52.9 87 Q54.2 82.3 55.1 78.4 Q54.6 82.7 54.8 87 Z"/><path d="M55.6 87 Q56.9 82.4 57.6 78.7 Q57.4 82.9 57.9 87 Z"/><path d="M58.0 87 Q58.5 83.3 58.3 80.2 Q59.0 83.6 59.9 87 Z"/><path d="M60.1 87 Q60.8 83.2 60.7 80.1 Q61.4 83.5 62.3 87 Z"/><path d="M62.7 87 Q63.9 82.1 64.7 78.1 Q64.3 82.6 64.6 87 Z"/><path d="M65.4 87 Q65.9 83.1 65.6 79.9 Q66.4 83.5 67.4 87 Z"/><path d="M67.8 87 Q68.5 83.3 68.4 80.4 Q69.1 83.7 70.0 87 Z"/><path d="M70.5 87 Q71.3 82.8 71.5 79.3 Q71.9 83.2 72.6 87 Z"/><path d="M72.6 87 Q74.0 82.0 75.0 77.9 Q74.5 82.4 75.0 87 Z"/><path d="M74.0 87 Q74.5 82.1 74.3 78.0 Q75.1 82.5 76.1 87 Z"/><path d="M76.1 87 Q76.5 82.9 76.1 79.6 Q77.1 83.3 78.1 87 Z"/><path d="M78.5 87 Q79.6 83.1 80.3 79.9 Q80.0 83.4 80.3 87 Z"/><path d="M80.7 87 Q81.6 83.0 81.8 79.7 Q82.2 83.4 83.1 87 Z"/><path d="M82.9 87 Q84.2 82.3 85.1 78.4 Q84.6 82.7 84.8 87 Z"/><path d="M85.6 87 Q86.9 82.4 87.6 78.7 Q87.4 82.9 87.9 87 Z"/><path d="M88.0 87 Q88.5 83.3 88.3 80.2 Q89.0 83.6 89.9 87 Z"/><path d="M90.1 87 Q90.8 83.2 90.7 80.1 Q91.4 83.5 92.3 87 Z"/><path d="M92.7 87 Q93.9 82.1 94.7 78.1 Q94.3 82.6 94.6 87 Z"/><path d="M95.4 87 Q95.9 83.1 95.6 79.9 Q96.4 83.5 97.4 87 Z"/><path d="M97.8 87 Q98.5 83.3 98.4 80.4 Q99.1 83.7 100.0 87 Z"/><path d="M100.5 87 Q101.3 82.8 101.5 79.3 Q101.9 83.2 102.6 87 Z"/><path d="M102.6 87 Q104.0 82.0 105.0 77.9 Q104.5 82.4 105.0 87 Z"/><path d="M104.0 87 Q104.5 82.1 104.3 78.0 Q105.1 82.5 106.1 87 Z"/><path d="M106.1 87 Q106.5 82.9 106.1 79.6 Q107.1 83.3 108.1 87 Z"/><path d="M108.5 87 Q109.6 83.1 110.3 79.9 Q110.0 83.4 110.3 87 Z"/><path d="M110.7 87 Q111.6 83.0 111.8 79.7 Q112.2 83.4 113.1 87 Z"/><path d="M112.9 87 Q114.2 82.3 115.1 78.4 Q114.6 82.7 114.8 87 Z"/><path d="M115.6 87 Q116.9 82.4 117.6 78.7 Q117.4 82.9 117.9 87 Z"/><path d="M118.0 87 Q118.5 83.3 118.3 80.2 Q119.0 83.6 119.9 87 Z"/><path d="M120.1 87 Q120.8 83.2 120.7 80.1 Q121.4 83.5 122.3 87 Z"/><path d="M122.7 87 Q123.9 82.1 124.7 78.1 Q124.3 82.6 124.6 87 Z"/><path d="M125.4 87 Q125.9 83.1 125.6 79.9 Q126.4 83.5 127.4 87 Z"/><path d="M127.8 87 Q128.5 83.3 128.4 80.4 Q129.1 83.7 130.0 87 Z"/><path d="M130.5 87 Q131.3 82.8 131.5 79.3 Q131.9 83.2 132.6 87 Z"/><path d="M132.6 87 Q134.0 82.0 135.0 77.9 Q134.5 82.4 135.0 87 Z"/></g></g></g></g></g></g><rect x="-200" y="86.4" width="414" height="1.6" fill="url(#fadeL)" opacity=".55"/>
+      <g mask="url(#tallm)"><g clip-path="url(#gt)" fill="var(--blade)" opacity="0.95"><g><animateTransform attributeName="transform" type="translate" values="0 0;-30 0" dur="1.0s" repeatCount="indefinite"/><g transform="translate(0 87)"><g><animateTransform attributeName="transform" type="skewX" values="-6;6;-6" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/><g transform="translate(0 -87)"><path d="M63.0 87 Q63.9 79.0 63.8 72.4 Q64.6 79.7 65.9 87 Z"/><path d="M66.2 87 Q68.5 79.6 70.4 73.5 Q69.0 80.3 69.1 87 Z"/><path d="M68.8 87 Q70.4 77.4 71.6 69.5 Q71.0 78.3 71.3 87 Z"/><path d="M71.6 87 Q71.8 77.6 70.9 70.0 Q72.6 78.5 74.2 87 Z"/><path d="M75.2 87 Q76.6 79.8 77.2 74.0 Q77.4 80.5 78.3 87 Z"/><path d="M78.6 87 Q80.1 77.5 80.9 69.7 Q80.9 78.3 81.7 87 Z"/><path d="M81.3 87 Q82.4 77.1 82.7 68.9 Q83.2 78.0 84.2 87 Z"/><path d="M84.4 87 Q86.2 79.7 87.4 73.7 Q86.8 80.4 87.3 87 Z"/><path d="M88.0 87 Q89.1 78.0 89.5 70.7 Q89.8 78.8 90.6 87 Z"/><path d="M91.5 87 Q93.3 79.4 94.4 73.2 Q93.9 80.1 94.4 87 Z"/><path d="M93.0 87 Q93.9 79.0 93.8 72.4 Q94.6 79.7 95.9 87 Z"/><path d="M96.2 87 Q98.5 79.6 100.4 73.5 Q99.0 80.3 99.1 87 Z"/><path d="M98.8 87 Q100.4 77.4 101.6 69.5 Q101.0 78.3 101.3 87 Z"/><path d="M101.6 87 Q101.8 77.6 100.9 70.0 Q102.6 78.5 104.2 87 Z"/><path d="M105.2 87 Q106.6 79.8 107.2 74.0 Q107.4 80.5 108.3 87 Z"/><path d="M108.6 87 Q110.1 77.5 110.9 69.7 Q110.9 78.3 111.7 87 Z"/><path d="M111.3 87 Q112.4 77.1 112.7 68.9 Q113.2 78.0 114.2 87 Z"/><path d="M114.4 87 Q116.2 79.7 117.4 73.7 Q116.8 80.4 117.3 87 Z"/><path d="M118.0 87 Q119.1 78.0 119.5 70.7 Q119.8 78.8 120.6 87 Z"/><path d="M121.5 87 Q123.3 79.4 124.4 73.2 Q123.9 80.1 124.4 87 Z"/><path d="M123.0 87 Q123.9 79.0 123.8 72.4 Q124.6 79.7 125.9 87 Z"/><path d="M126.2 87 Q128.5 79.6 130.4 73.5 Q129.0 80.3 129.1 87 Z"/><path d="M128.8 87 Q130.4 77.4 131.6 69.5 Q131.0 78.3 131.3 87 Z"/><path d="M131.6 87 Q131.8 77.6 130.9 70.0 Q132.6 78.5 134.2 87 Z"/><path d="M135.2 87 Q136.6 79.8 137.2 74.0 Q137.4 80.5 138.3 87 Z"/><path d="M138.6 87 Q140.1 77.5 140.9 69.7 Q140.9 78.3 141.7 87 Z"/><path d="M141.3 87 Q142.4 77.1 142.7 68.9 Q143.2 78.0 144.2 87 Z"/><path d="M144.4 87 Q146.2 79.7 147.4 73.7 Q146.8 80.4 147.3 87 Z"/><path d="M148.0 87 Q149.1 78.0 149.5 70.7 Q149.8 78.8 150.6 87 Z"/><path d="M151.5 87 Q153.3 79.4 154.4 73.2 Q153.9 80.1 154.4 87 Z"/><path d="M153.0 87 Q153.9 79.0 153.8 72.4 Q154.6 79.7 155.9 87 Z"/><path d="M156.2 87 Q158.5 79.6 160.4 73.5 Q159.0 80.3 159.1 87 Z"/><path d="M158.8 87 Q160.4 77.4 161.6 69.5 Q161.0 78.3 161.3 87 Z"/><path d="M161.6 87 Q161.8 77.6 160.9 70.0 Q162.6 78.5 164.2 87 Z"/><path d="M165.2 87 Q166.6 79.8 167.2 74.0 Q167.4 80.5 168.3 87 Z"/><path d="M168.6 87 Q170.1 77.5 170.9 69.7 Q170.9 78.3 171.7 87 Z"/><path d="M171.3 87 Q172.4 77.1 172.7 68.9 Q173.2 78.0 174.2 87 Z"/><path d="M174.4 87 Q176.2 79.7 177.4 73.7 Q176.8 80.4 177.3 87 Z"/><path d="M178.0 87 Q179.1 78.0 179.5 70.7 Q179.8 78.8 180.6 87 Z"/><path d="M181.5 87 Q183.3 79.4 184.4 73.2 Q183.9 80.1 184.4 87 Z"/><path d="M183.0 87 Q183.9 79.0 183.8 72.4 Q184.6 79.7 185.9 87 Z"/><path d="M186.2 87 Q188.5 79.6 190.4 73.5 Q189.0 80.3 189.1 87 Z"/><path d="M188.8 87 Q190.4 77.4 191.6 69.5 Q191.0 78.3 191.3 87 Z"/><path d="M191.6 87 Q191.8 77.6 190.9 70.0 Q192.6 78.5 194.2 87 Z"/><path d="M195.2 87 Q196.6 79.8 197.2 74.0 Q197.4 80.5 198.3 87 Z"/><path d="M198.6 87 Q200.1 77.5 200.9 69.7 Q200.9 78.3 201.7 87 Z"/><path d="M201.3 87 Q202.4 77.1 202.7 68.9 Q203.2 78.0 204.2 87 Z"/><path d="M204.4 87 Q206.2 79.7 207.4 73.7 Q206.8 80.4 207.3 87 Z"/><path d="M208.0 87 Q209.1 78.0 209.5 70.7 Q209.8 78.8 210.6 87 Z"/><path d="M211.5 87 Q213.3 79.4 214.4 73.2 Q213.9 80.1 214.4 87 Z"/><path d="M213.0 87 Q213.9 79.0 213.8 72.4 Q214.6 79.7 215.9 87 Z"/><path d="M216.2 87 Q218.5 79.6 220.4 73.5 Q219.0 80.3 219.1 87 Z"/><path d="M218.8 87 Q220.4 77.4 221.6 69.5 Q221.0 78.3 221.3 87 Z"/><path d="M221.6 87 Q221.8 77.6 220.9 70.0 Q222.6 78.5 224.2 87 Z"/><path d="M225.2 87 Q226.6 79.8 227.2 74.0 Q227.4 80.5 228.3 87 Z"/><path d="M228.6 87 Q230.1 77.5 230.9 69.7 Q230.9 78.3 231.7 87 Z"/><path d="M231.3 87 Q232.4 77.1 232.7 68.9 Q233.2 78.0 234.2 87 Z"/><path d="M234.4 87 Q236.2 79.7 237.4 73.7 Q236.8 80.4 237.3 87 Z"/><path d="M238.0 87 Q239.1 78.0 239.5 70.7 Q239.8 78.8 240.6 87 Z"/><path d="M241.5 87 Q243.3 79.4 244.4 73.2 Q243.9 80.1 244.4 87 Z"/><path d="M243.0 87 Q243.9 79.0 243.8 72.4 Q244.6 79.7 245.9 87 Z"/><path d="M246.2 87 Q248.5 79.6 250.4 73.5 Q249.0 80.3 249.1 87 Z"/><path d="M248.8 87 Q250.4 77.4 251.6 69.5 Q251.0 78.3 251.3 87 Z"/><path d="M251.6 87 Q251.8 77.6 250.9 70.0 Q252.6 78.5 254.2 87 Z"/><path d="M255.2 87 Q256.6 79.8 257.2 74.0 Q257.4 80.5 258.3 87 Z"/><path d="M258.6 87 Q260.1 77.5 260.9 69.7 Q260.9 78.3 261.7 87 Z"/><path d="M261.3 87 Q262.4 77.1 262.7 68.9 Q263.2 78.0 264.2 87 Z"/><path d="M264.4 87 Q266.2 79.7 267.4 73.7 Q266.8 80.4 267.3 87 Z"/><path d="M268.0 87 Q269.1 78.0 269.5 70.7 Q269.8 78.8 270.6 87 Z"/><path d="M271.5 87 Q273.3 79.4 274.4 73.2 Q273.9 80.1 274.4 87 Z"/></g></g></g></g></g></g><g transform="translate(-60 2.8)"><g fill="currentColor">
+        
+        <path d="M73 38.5 L93 69" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M70.5 36.5 L74.5 41" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <path d="M84 69 Q84 64.5 91 64.5 H124 Q131 64.5 131 70.5 V75 H84 Z"/>
+        <ellipse cx="112" cy="63" rx="8" ry="4.2"/>
+        <rect x="109.5" y="57" width="5" height="4" rx="1.5"/>
+      </g>
+      <g><animateTransform attributeName="transform" type="rotate" values="0 92 78;360 92 78" dur=".9s" repeatCount="indefinite"/>
+        <circle cx="92" cy="78" r="6" fill="currentColor"/><path d="M88 78h8M92 74v8" stroke="var(--deep)" stroke-width="1.5"/></g>
+      <g><animateTransform attributeName="transform" type="rotate" values="0 123 78;360 123 78" dur=".9s" repeatCount="indefinite"/>
+        <circle cx="123" cy="78" r="6" fill="currentColor"/><path d="M119 78h8M123 74v8" stroke="var(--deep)" stroke-width="1.5"/></g>
+      <g fill="var(--fig)"><rect x="85" y="75.8" width="2.5" height="0.9" rx="0.45" opacity="0" transform="rotate(166 87 75.8)"><animateMotion path="M0 0 Q-8.8 -7.7 -19.5 7.6" dur="1.14s" begin="0.0s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.25 0.5 0.5 1"/><animate attributeName="opacity" values="0;.95;0" keyTimes="0;.15;1" dur="1.14s" begin="0.0s" repeatCount="indefinite"/></rect><rect x="85" y="73.3" width="2.2" height="0.9" rx="0.45" opacity="0" transform="rotate(40 87 73.3)"><animateMotion path="M0 0 Q-5.6 -6.3 -12.3 6.8" dur="1.18s" begin="0.17s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.25 0.5 0.5 1"/><animate attributeName="opacity" values="0;.95;0" keyTimes="0;.15;1" dur="1.18s" begin="0.17s" repeatCount="indefinite"/></rect><rect x="85" y="75.2" width="2.2" height="0.9" rx="0.45" opacity="0" transform="rotate(3 87 75.2)"><animateMotion path="M0 0 Q-7.9 -5.2 -17.6 6.1" dur="1.06s" begin="0.34s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.25 0.5 0.5 1"/><animate attributeName="opacity" values="0;.95;0" keyTimes="0;.15;1" dur="1.06s" begin="0.34s" repeatCount="indefinite"/></rect><rect x="85" y="73.4" width="2.0" height="0.9" rx="0.45" opacity="0" transform="rotate(18 87 73.4)"><animateMotion path="M0 0 Q-7.6 -4.9 -16.9 5.9" dur="1.16s" begin="0.51s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.25 0.5 0.5 1"/><animate attributeName="opacity" values="0;.95;0" keyTimes="0;.15;1" dur="1.16s" begin="0.51s" repeatCount="indefinite"/></rect><rect x="85" y="75.3" width="2.5" height="0.9" rx="0.45" opacity="0" transform="rotate(53 87 75.3)"><animateMotion path="M0 0 Q-8.7 -4.6 -19.4 5.8" dur="0.90s" begin="0.68s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.25 0.5 0.5 1"/><animate attributeName="opacity" values="0;.95;0" keyTimes="0;.15;1" dur="0.90s" begin="0.68s" repeatCount="indefinite"/></rect><rect x="85" y="74.6" width="1.9" height="0.9" rx="0.45" opacity="0" transform="rotate(50 87 74.6)"><animateMotion path="M0 0 Q-10.6 -4.8 -23.5 5.9" dur="0.95s" begin="0.85s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.25 0.5 0.5 1"/><animate attributeName="opacity" values="0;.95;0" keyTimes="0;.15;1" dur="0.95s" begin="0.85s" repeatCount="indefinite"/></rect><rect x="85" y="73.9" width="2.3" height="0.9" rx="0.45" opacity="0" transform="rotate(98 87 73.9)"><animateMotion path="M0 0 Q-9.1 -5.0 -20.1 6.0" dur="1.18s" begin="1.02s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.25 0.5 0.5 1"/><animate attributeName="opacity" values="0;.95;0" keyTimes="0;.15;1" dur="1.18s" begin="1.02s" repeatCount="indefinite"/></rect></g></g>
+      <linearGradient id="fadeT" gradientUnits="userSpaceOnUse" x1="63" x2="214"><stop offset="0.000" stop-color="#fff" stop-opacity="0"/><stop offset="0.119" stop-color="#fff" stop-opacity="1"/><stop offset="0.702" stop-color="#fff" stop-opacity="1"/><stop offset="1.000" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="tallm" maskUnits="userSpaceOnUse" x="-200" y="0" width="414" height="90"><rect x="63" y="0" width="151" height="90" fill="url(#fadeT)"/></mask><linearGradient id="fadeU" gradientUnits="userSpaceOnUse" x1="14" x2="84"><stop offset="0.000" stop-color="#fff" stop-opacity="0"/><stop offset="0.257" stop-color="#fff" stop-opacity="1"/><stop offset="0.743" stop-color="#fff" stop-opacity="1"/><stop offset="1.000" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="underm" maskUnits="userSpaceOnUse" x="-200" y="0" width="414" height="90"><rect x="14" y="0" width="70" height="90" fill="url(#fadeU)"/></mask><clipPath id="gt"><rect x="63" y="30" width="151" height="60"/></clipPath>
+    </svg></nav>
+    <a href="#settings" id="t-set" class="gear" aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
+  </div>
+  <svg viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--grass)" d="M0 48V30l6-14 4 14 5-22 5 22 4-12 5 12 6-18 4 18 5-24 5 24 4-10 5 10 6-20 4 20 5-16 5 16 4-26 5 26 6-12 4 12 5-20 5 20 4-14 5 14 6-24 4 24 5-10 5 10 4-18 5 18 6-22 4 22 5-14 5 14 4-20 5 20 6-12 4 12 5-26 5 26 4-16 5 16 6-10 4 10 5-22 5 22 4-18 5 18 6-14 4 14 5-24 5 24 4-12 5 12 6-20 4 20 5-16 5 16 4-22 5 22 6-10 4 10 5-18 5 18 4-26 5 26 6-14 4 14 5-20 5 20 4-12 5 12 6-24 4 24 5-16 5 16 4-20 5 20 6-10 4 10 5-22 5 22 4-14 5 14 6-18 4 18 5-12 5 12 4 14V48Z"/><rect y="30" width="400" height="18" fill="var(--bg)"/></svg>
+</header>
+
+<style>
+.next{background:var(--card);border-radius:16px;margin-top:-56px;position:relative;padding:20px;box-shadow:0 6px 24px rgb(0 0 0/.12);border-top:6px solid var(--acc)}
+.next .when{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.next h2{font-size:44px}
+.lbl{color:var(--mute);font-size:14px}
+.count{font-family:"Barlow Condensed";font-size:22px;font-weight:700;color:var(--grass)}
+.prods{list-style:none;padding:0;margin:14px 0}
+.prods li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.prods b{font-weight:600}
+.amt{font-weight:600;text-align:end}
+.amt small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.water{background:var(--waterbg);border-radius:12px;padding:12px 14px;margin:12px 0}
+.water h3{font-size:20px;color:var(--water);margin-bottom:4px}
+.water ul{margin:0;padding-left:18px}
+.btn{background:var(--deep);color:#fff}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+<style>
+.plist{margin-top:-56px;position:relative;display:grid;gap:14px;padding-bottom:30px}
+.pc{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 4px 18px rgb(0 0 0/.08);display:grid;grid-template-columns:minmax(0,1fr) clamp(110px,32%,220px);gap:14px;align-items:start}
+.pc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.pc h2{font-size:28px}
+.pc .tag{display:inline-block;margin:6px 0 8px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--soft)}
+.pc .tag.g{background:var(--acc);color:var(--onacc)}
+.pc .tag.i{background:light-dark(#fde2dc,#4a2520)}
+.pc .tag.w{background:var(--waterbg)}
+.pc p{margin:0 0 10px}
+.pc dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 10px;margin:0 0 10px;font-size:15px}
+.pc dt{color:var(--mute)}
+.pc dd{margin:0}
+.pc a{color:var(--grass);font-weight:600}
+.rate{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}
+.rate h3{font-size:18px;margin-bottom:8px}
+.rb{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.rb i{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.rb i b{display:block;height:100%;background:var(--grass);border-radius:5px}
+.rb span:last-child{text-align:end;color:var(--mute)}
+.pnote{font-size:13px;color:var(--mute);margin:0}
+</style>
+<style>
+.mx{display:grid;gap:14px;padding-bottom:30px}
+.mx .pc{display:block}
+.mx h2{font-size:28px;margin-bottom:4px}
+.mx .sub{color:var(--mute);margin:0 0 12px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fields label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.fields input,.fields select{min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 10px;width:100%}
+@media(max-width:480px){.fields{grid-template-columns:1fr 1fr}}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.pre button{background:var(--soft);color:var(--ink);min-height:40px;font-size:14px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{min-height:40px;font-size:15px;background:transparent;color:var(--ink);border:2px solid var(--line);font-weight:500}
+.pick button[aria-pressed=true]{background:var(--grass);border-color:var(--grass);color:#fff;font-weight:600}
+.big{display:flex;flex-wrap:wrap;gap:10px 24px;margin:4px 0 12px}
+.big div{display:grid}
+.big b{font-family:"Barlow Condensed";font-size:34px;line-height:1}
+.big span{font-size:13px;color:var(--mute)}
+table.mt{width:100%;border-collapse:collapse;font-size:15px}
+.mt th{text-align:start;font-size:13px;color:var(--mute);font-weight:500;padding:6px 4px;border-bottom:2px solid var(--line)}
+.mt td{padding:9px 4px;border-bottom:1px solid var(--line)}
+.mt td:not(:first-child),.mt th:not(:first-child){text-align:end}
+.mt td:first-child{font-weight:600}
+.pals{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:10px}
+.pals button{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:600;text-align:start}
+.pals button[aria-checked=true]{border-color:var(--ink)}
+.pals i{display:flex;flex:none;border-radius:999px;overflow:hidden;width:52px;height:26px;box-shadow:inset 0 0 0 1px rgb(0 0 0/.12)}
+.pals i b{flex:1}
+.row button+button{margin-left:0}
+#remBtns{gap:10px}
+.warn{background:light-dark(#fff4cc,#3a3010);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
+</style>
+<div class="wrap plist mx" id="v-mix" hidden>
+  <section class="pc">
+    <h2>Mixing calculator</h2>
+    <p class="sub">Works out how much product goes in each tank for your lawn.</p>
+    <div class="fields">
+      <label>Lawn area (m²)<input id="mArea" type="number" min="1" inputmode="numeric"></label>
+      <label>Sprayer tank (L)<input id="mTank" type="number" min="1" step="0.5" inputmode="decimal"></label>
+      <label>Rate<select id="mRate"><option value="0">Low end</option><option value="0.5">Middle</option><option value="1">High end</option></select></label>
+      <label>Water per 100 m² (L)<input id="mWater" type="number" min="1" step="0.5" inputmode="decimal"></label>
+    </div>
+  </section>
+  <section class="pc">
+    <h3 style="font-size:22px">What are you mixing?</h3>
+    <div class="pre" id="mPre"></div>
+    <div class="pick" id="mPick"></div>
+  </section>
+  <section class="pc" id="mOut" aria-live="polite"></section>
+</div>
+<div class="wrap plist mx" id="v-set" hidden>
+  <section class="pc">
+    <h2>Settings</h2>
+    <p class="sub">Amounts, dates and the mixing calculator all use these.</p>
+  <form class="set" style="margin:0" id="set" onsubmit="return false">
+    <label>Lawn area (m²)<input id="area" type="number" min="1" step="1" inputmode="numeric" value="100"></label>
+    <label>Treatment day<select id="wd">
+      <option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6" selected>Saturday</option>
+    </select></label>
+  </form>
+  </section>
+  <section class="pc">
+    <h2 style="font-size:24px">Colour palette</h2>
+    <div class="pals" id="pals" role="radiogroup" aria-label="Colour palette"></div>
+  </section>
+</div>
+<div class="wrap plist" id="v-prod" hidden></div>
+<main class="wrap" id="v-cal">
+  <section class="next" id="next" aria-live="polite"></section>
+
+<style>
+.set{margin:22px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.set label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.set input,.set select{min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 10px;width:100%}
+
+.cal{background:var(--card);border-radius:14px;padding:16px;margin-bottom:22px}
+.cal h2{font-size:26px}
+.cal p{margin:6px 0 12px;color:var(--mute)}
+#msg{font-size:14px;color:var(--grass);min-height:1.5em;margin-top:8px}
+</style>
+
+
+
+
+<style>
+.year h2{font-size:30px;margin:6px 0 10px}
+.mon{margin-bottom:4px}
+.mon{border-bottom:2px solid var(--line)}
+.mon summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;cursor:pointer;list-style:none;padding:6px 0}
+.mon summary::-webkit-details-marker{display:none}
+.mon summary h3{font-size:22px;color:var(--grass)}
+.mon summary h3::before{content:'▸';display:inline-block;width:1em;transition:transform .15s}
+.mon[open] summary h3::before{transform:rotate(90deg)}
+.mon summary span{font-size:13px;color:var(--mute);text-align:end}
+.ev.rest{opacity:.75}
+.ev.rest b{font-weight:600}
+.ev.rest.gone{opacity:.4}
+.tick.rst{display:flex;align-items:center;justify-content:center;color:var(--mute);border-style:dashed}
+.ev{display:grid;grid-template-columns:44px 64px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.ev.done{opacity:.5}
+.ev.past:not(.done) .d{color:#c0392b}
+.ev .d{font-weight:600;line-height:1.2}
+.ev .d small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--soft);border-radius:999px;padding:2px 10px;font-size:14px}
+.chip.g{background:var(--acc);color:var(--onacc)}
+.tick{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--grass);font-size:22px;padding:0}
+.tick[aria-pressed=true]{background:var(--grass);border-color:var(--grass);color:#fff}
+.ev .n{font-size:13px;color:var(--mute);margin-top:4px}
+.ev .wa{font-size:13px;color:var(--water);margin-top:4px}
+</style>
+  <section class="year">
+    <h2>The year ahead</h2>
+    <div id="list"></div>
+  </section>
+
+<style>
+.rules{background:var(--deep);color:rgb(255 255 255/.9);margin:10px -16px 0;padding:22px 16px 40px}
+.rules h2{font-size:26px;color:var(--acc);margin-bottom:8px}
+.rules ul{padding-left:18px;margin:0 0 12px}
+.rules a{color:var(--acc)}
+.rules small{color:#b9d0b4}
+</style>
+  <section class="rules">
+    <h2>Every time</h2>
+    <ul>
+      <li>Apply at least 6 h after mowing, on a day no hotter than 25°C.</li>
+      <li>No mowing for 24 h after applying.</li>
+      <li>Liquids with no watering-in instruction are foliar feeds — spray onto dry grass and leave them on the leaf.</li>
+      <li>Amounts are scaled from the per-100 m² rates on each product page. Check the label before you mix.</li>
+      <li>Liquid Boost: the product page gives no rate, so go by the label.</li>
+    </ul>
+    <small>Schedule from the <a href="https://www.newzealandlawnaddicts.com/application-guide/">NZLA application guide</a>. Week 1 = your first treatment day of the month, Week 2 the second, and so on.</small>
+  </section>
+</main>
+
+<script>
+{
+const P={
+ wetter:{n:'Wetter 3W',r:[250,250],u:'ml',w:[5,10],k:'in'},
+ root:{n:'Root Health',r:[50,50],u:'ml',w:[5,5],k:'fol'},
+ iron:{n:'Iron+',r:[200,500],u:'ml',w:[4,10],k:'fol'},
+ nurture:{n:'Nurture',r:[400,600],u:'ml',w:[2,5],k:'fol'},
+ humic:{n:'Humic+',r:[50,50],u:'ml',w:null,k:'fol',x:'at least 1:100 water'},
+ amino:{n:'Amino',r:[200,200],u:'ml',w:[2,5],k:'fol'},
+ liqn:{n:'Liquid N',r:[200,500],u:'ml',w:[4,10],k:'fol'},
+ restore:{n:'Restore',r:[200,400],u:'ml',w:[2,5],k:'in'},
+ grub:{n:'Grub+',r:[15,15],u:'ml',w:[4,4],k:'now'},
+ boost:{n:'Liquid Boost',r:null,u:'ml',w:null,k:'fol',x:'rate per label'},
+ charger:{n:'Charger',r:[200,200],u:'ml',w:[4,10],k:'fol'},
+ starter:{n:'Liquid Starter',r:[200,300],u:'ml',w:[5,5],k:'fol'},
+ asr:{n:'All Seasons Slow Release',r:[2,2],u:'kg',w:null,k:'gran',x:'granules'},
+ asn:{n:'All Seasons N+ Slow Release',r:[2,2],u:'kg',w:null,k:'gran',x:'granules'}
+};
+const U='https://www.newzealandlawnaddicts.com/products/';
+const D={
+ wetter:{t:'Wetting agent',c:'w',d:'Not a fertiliser. It gets water to soak into dry soil that sheds water, so rain and irrigation reach the roots instead of running off. Three surfactants in one.',a:'No nutrients',f:'Every 7–14 days in dry spells',u:'wetter-3w-premium-lawn-wetting-agent/'},
+ root:{t:'Liquid · foliar',c:'',d:'NZ kelp extract aimed at root growth without pushing a lot of leaf. Pairs with Liquid Starter or Liquid Boost.',a:'Kelp (no NPK listed)',f:'Every 4 weeks',u:'nzla-root-health-1l-liquid-lawn-fertiliser/'},
+ iron:{t:'Liquid · foliar',c:'',d:'Soluble iron for a deep green colour. Good for fixing yellowing from iron deficiency.',a:'6% iron',f:'Every 14–28 days',u:'nzla-iron-1l-liquid-lawn-fertiliser/'},
+ nurture:{t:'Liquid · foliar',c:'',d:'Organic all-rounder with balanced NPK plus humates, kelp and mycorrhizal fungi. Helps roots and recovery after heat or drought. Handy on new, renovated or sandy lawns.',a:'Balanced NPK + humates, kelp, VAM fungi',f:'Every 14–28 days',u:'nurture-liquid-lawn-fertiliser-with-organic-nutrients-nzla/'},
+ humic:{t:'Liquid · foliar or drench',c:'',d:'Humic acid to improve the soil. Better structure, and it holds water and nutrients, especially in sandy ground. Supports root growth alongside your other feeds.',a:'Humic acid (no NPK listed)',f:'Per the schedule',u:'nzla-humic-1l-liquid-lawn-fertiliser/'},
+ amino:{t:'Liquid · foliar or drench',c:'',d:'Organic nitrogen with plant-based amino acids, microbes, humic/fulvic acid and kelp. Greens up and helps with heat and drought stress.',a:'9% organic N',f:'Every 14–28 days',u:'nzla-amino-1l-liquid-lawn-fertiliser/'},
+ liqn:{t:'Liquid · foliar',c:'',d:'Slow-release liquid nitrogen for steady growth and colour without a big surge.',a:'Nitrogen',f:'Every 14–28 days',u:'nzla-liquid-n-1l-liquid-lawn-fertiliser/'},
+ restore:{t:'Liquid · biostimulant',c:'',d:'Feeds the soil life rather than the grass directly. Microbes, mycorrhizal fungi, humic/fulvic, amino acids, kelp and sugars to help roots take up nutrients. Use within 10–12 months. Store cool and dark.',a:'Biostimulant (no NPK listed)',f:'Every 14–28 days',u:'nzla-restore-1l-liquid-lawn-fertiliser/'},
+ grub:{t:'Insecticide',c:'i',d:'Kills grass grub, black beetle and scarab larvae, billbugs, and surface caterpillars like porina, cutworm and armyworm. Use it preventively in October and March, or when pests are doing damage.',a:'200 g/L chlorantraniliprole',f:'Up to 6 months control per dose',u:'nzla-grub-lawn-insecticide/'},
+ boost:{t:'Liquid · foliar',c:'',d:'Quick green-up and deeper colour, especially where iron or manganese is short. On new turf, start about 2 weeks after germination.',a:'15% N, 6% iron, 2% manganese',f:'Every 14–28 days',u:'nzla-liquid-boost-1l-liquid-lawn-fertiliser/'},
+ charger:{t:'Liquid · foliar',c:'',d:'Colour and sideways spread, with growth promoters to help new turf establish and damaged areas recover. Not on a freshly mown lawn.',a:'N, K, iron + trace elements',f:'Every 14–28 days',u:'nzla-charger-1l-liquid-lawn-fertiliser/'},
+ starter:{t:'Liquid · foliar or drench',c:'',d:'For new or stressed lawns. Extra phosphorus and kelp for root building during grow-in, before a reno, or during recovery.',a:'N, P, K + kelp',f:'Every 14–28 days',u:'nzla-liquid-starter-1l-liquid-lawn-fertiliser/'},
+ asr:{t:'Granules',c:'g',d:'Coated slow-release feed that lasts about 6–8 weeks. Greens up pale patches and builds denser turf. Mow and clear the clippings first.',a:'NPK 21-1-16 + 5% iron',f:'Spring and autumn',u:'nzla-all-seasons-slow-release-10kg-lawn-fertiliser/'},
+ asn:{t:'Granules',c:'g',d:'Higher-nitrogen granule. About 70% of the N greens up quickly and the rest feeds for about 6–8 weeks.',a:'NPK 32-2-10 + 2% iron',f:'Early spring and autumn',u:'nzla-all-seasons-n-slow-release-4kg-lawn-fertiliser/'}
+};
+const RC=['Growth','Green Up','Soil Health','Organic Content','Visual Impact','Compatibility'];
+const RT={charger:[80,100,20,20,100,100],root:[20,20,100,100,20,100],iron:[20,100,60,20,100,100],nurture:[80,40,100,100,40,100],humic:[20,20,100,100,20,100],amino:[40,20,100,100,60,80],liqn:[100,60,20,20,80,100],restore:[20,20,100,100,20,100],boost:[100,100,20,20,100,100],starter:[80,60,40,20,60,100]};
+const rating=k=>RT[k]?`<div class="rate"><h3>Liquid Fertiliser Rating</h3>${RC.map((c,i)=>`<div class="rb"><span>${c}</span><i><b style="width:${RT[k][i]}%"></b></i><span>${RT[k][i]}%</span></div>`).join('')}</div>`:'';
+const WR={fol:'No watering for 6 h',now:'Water 3–6 mm straight after (grass grub). Wait 24 h for porina',gran:'Water in thoroughly straight after'};
+const wr=k=>k==='wetter'?'Water in 15–20 mm within 24 h':k==='restore'?'Spray: water within 24 h (6 h+ if mixed). Drench: 3–6 mm after':WR[P[k].k];
+const S=[
+ [0,1,['wetter','root','iron','nurture','humic']],[0,2,['amino']],[0,3,['liqn','iron','restore']],
+ [1,1,['wetter','root','iron','nurture','humic']],[1,2,['amino']],[1,3,['iron','restore']],
+ [2,1,['wetter','nurture','root','boost','humic']],[2,2,['grub']],[2,3,['boost','amino','restore']],[2,4,['asr']],
+ [3,1,['wetter','nurture','root','boost','humic']],[3,3,['charger','restore','boost']],
+ [4,1,['root','nurture','humic','boost','asr']],[4,3,['charger','restore','boost']],
+ [5,1,['charger','nurture','humic']],[5,3,['restore','iron']],
+ [6,1,['starter','charger','humic']],[6,3,['restore','iron','nurture']],
+ [7,1,['humic','charger']],[7,3,['restore','iron','nurture']],
+ [8,1,['asn','wetter']],[8,2,['nurture']],[8,3,['restore','humic','boost','root']],
+ [9,1,['wetter','nurture','boost','root']],[9,2,['grub'],'Guide allows Grub+ in week 1 or 2'],[9,3,['asn','restore','humic']],[9,4,['root','boost']],
+ [10,1,['wetter','nurture']],[10,2,['humic','amino','boost','root']],[10,4,['asn','nurture','restore','root']],
+ [11,1,['wetter','humic','liqn','root']],[11,2,['amino']],[11,3,['iron','restore']],[11,4,['iron','liqn']]
+];
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const $=i=>document.getElementById(i);
+
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let st=load('lawn.settings',{area:100,wd:6,tm:'08:00'});
+let done=new Set(load('lawn.done',[]));
+$('area').value=st.area;$('wd').value=st.wd;
+
+const num=x=>(Math.round(x*10)/10).toString();
+const qty=(v,u)=>u==='kg'?(v<1?Math.round(v*1000)+' g':num(v)+' kg'):(v>=1000?num(v/1000)+' L':Math.round(v)+' ml');
+function amount(p){
+  const f=st.area/100;
+  if(!p.r)return{a:'See label',s:''};
+  const [lo,hi]=p.r;
+  const a=lo===hi?qty(lo*f,p.u):qty(lo*f,p.u)+'–'+qty(hi*f,p.u);
+  let s='';
+  if(p.w){const [wl,wh]=p.w;s=(wl===wh?'in '+num(wl*f):'in '+num(wl*f)+'–'+num(wh*f))+' L water'}
+  if(p.x)s=s?s+' · '+p.x:p.x;
+  return{a,s};
+}
+function water(ks){
+  const has=k=>ks.includes(k),kinds=ks.map(k=>P[k].k);
+  const gran=kinds.includes('gran'),fol=kinds.includes('fol'),wet=has('wetter'),res=has('restore'),grub=has('grub');
+  const s=[];let at=null,amt='';
+  if(gran&&(fol||res)){
+    s.push('Do it in two goes: spread the granules and water them in well first.');
+    s.push('Once the grass is dry, spray the liquids.');
+    if(res||wet){s.push('Then wait at least 6 h and water again within 24 h'+(wet?' (15–20 mm)':'')+'.');at=6;amt=wet?'15–20 mm':'light watering'}
+    else s.push('Leave the spray on for at least 6 h — no more watering.');
+  }else if(gran){
+    s.push((wet?'Spread the granules and spray the Wetter 3W, then':'Spread the granules, then')+' water in thoroughly straight away'+(wet?' (15–20 mm)':'')+'.');at=0;amt=wet?'15–20 mm':'thorough soak';
+  }else if(grub){
+    s.push('Water in 3–6 mm straight after for grass grub. If treating porina caterpillars, wait 24 h before watering.');at=0;amt='3–6 mm';
+  }else if(wet||res){
+    if(fol){s.push('Don\u2019t water for at least 6 h so the foliar feeds soak in.');s.push('Then water within 24 h of spraying'+(wet?' — 15–20 mm to carry the Wetter 3W down':'')+'.');at=6}
+    else{s.push('Water in within 24 h'+(wet?' — 15–20 mm':'')+'.');at=1}
+    amt=wet?'15–20 mm':'light watering';
+  }else{
+    s.push('No watering in. Keep it dry for at least 6 h.');
+  }
+  s.push('No mowing for 24 h.');
+  return{s,at,amt};
+}
+const nth=(y,m,wd,n)=>{const d=new Date(y,m,1);return new Date(y,m,1+((wd-d.getDay()+7)%7)+7*(n-1))};
+function events(){
+  const t=new Date(),out=[];
+  for(let i=0;i<13;i++){
+    const m=(t.getMonth()+i)%12,y=t.getFullYear()+Math.floor((t.getMonth()+i)/12);
+    S.filter(r=>r[0]===m).forEach(([,wk,ks,note])=>out.push({id:y+'-'+(m+1)+'-w'+wk,y,m,wk,ks,note,d:nth(y,m,+st.wd,wk)}));
+  }
+  return out;
+}
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const fmt=d=>DAY[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()].slice(0,3);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let openM=null;
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||!d.dataset.key||!openM)return;d.open?openM.add(d.dataset.key):openM.delete(d.dataset.key)},true);
+const PALS={
+ lawn:{n:'Lawn',deep:'#1f4d2b',acc:'#ffcf3f',grass:'#4f9d3a',onacc:'#2b2200',blade:'#8cc96a',fig:'#d8ebd0'},
+ forest:{n:'Forest',deep:'#22392a',acc:'#d6b465',grass:'#5b8549',onacc:'#2a2008',blade:'#93b977',fig:'#dde7d4',
+   bg:['#f1f4ee','#0c140f'],card:['#ffffff','#152019'],ink:['#18231b','#e4ece1'],mute:['#5a685d','#98a99b'],line:['#d8e0d3','#26352a'],soft:['#e3ecdc','#1d2e22'],waterbg:['#e4eee6','#16271d'],water:['#2f6b4f','#8fcfae']},
+ earth:{n:'Earth',deep:'#4a4238',acc:'#e2b86d',grass:'#8a9a5b',onacc:'#2e2208',blade:'#a9b77b',fig:'#ebe4d8',
+   bg:['#f5f3ee','#13110e'],card:['#ffffff','#1f1c18'],ink:['#24201b','#ece7df'],mute:['#6f675c','#aaa196'],line:['#e3ddd2','#34302a'],soft:['#ece7dc','#2a2621'],waterbg:['#e8eadf','#222620'],water:['#5c6a3a','#c3cf98']},
+ wood:{n:'Wood',deep:'#3b2e25',acc:'#e8c591',grass:'#b08a5a',onacc:'#3a2610',blade:'#caa97a',fig:'#f0e6d8',
+   bg:['#faf6f0','#14100c'],card:['#fffdf9','#201a14'],ink:['#2a2018','#efe5d8'],mute:['#7a6a5a','#b2a291'],line:['#ebe1d3','#382d23'],soft:['#f2e9dc','#2c241c'],waterbg:['#efe8dd','#272019'],water:['#7a5a36','#dcb98a']},
+ mono:{n:'Mono',deep:'#1f1f1f',acc:'#e9e9e9',grass:'#6f6f6f',onacc:'#111111',blade:'#a9a9a9',fig:'#e6e6e6',
+   bg:['#f4f4f4','#0e0e0e'],card:['#ffffff','#1a1a1a'],ink:['#151515','#eeeeee'],mute:['#666666','#9b9b9b'],line:['#dddddd','#2e2e2e'],soft:['#ececec','#262626'],waterbg:['#ededed','#222222'],water:['#333333','#d0d0d0']}
+};
+const TOK=['bg','card','ink','mute','line','soft','waterbg','water'];
+function applyPal(){
+  const k0=PALS[st.pal]?st.pal:'lawn',p=PALS[k0],r=document.documentElement.style;
+  for(const k of ['deep','acc','grass','onacc','blade','fig'])r.setProperty('--'+k,p[k]);
+  for(const k of TOK)p[k]?r.setProperty('--'+k,`light-dark(${p[k][0]},${p[k][1]})`):r.removeProperty('--'+k);
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',p.deep);
+  const sw=([k,v])=>`<button role="radio" aria-checked="${k0===k}" data-pal="${k}"><i><b style="background:${v.deep}"></b><b style="background:${(v.bg||['#f6f8f2'])[0]}"></b><b style="background:${v.grass}"></b><b style="background:${v.acc}"></b></i>${v.n}</button>`;
+  $('pals').innerHTML=Object.entries(PALS).map(sw).join('');
+}
+function initSW(){if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+function render(){
+  $('sub').textContent='NZ Lawn Addicts guide · '+st.area+' m² · '+['Sundays','Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays'][st.wd];
+  const ev=events(),t0=today();
+  const nx=ev.find(e=>e.d>=t0&&!done.has(e.id))||ev.find(e=>!done.has(e.id));
+  if(nx){
+    const days=Math.round((nx.d-t0)/864e5),w=water(nx.ks);
+    $('next').innerHTML=`<div class="lbl">Next up · ${MON[nx.m]} week ${nx.wk}</div>
+    <div class="when"><h2>${fmt(nx.d)}</h2><span class="count">${days<0?Math.abs(days)+' days overdue':days===0?'Today':days===1?'Tomorrow':'In '+days+' days'}</span></div>
+    ${nx.note?`<div class="lbl">${esc(nx.note)}</div>`:''}
+    <ul class="prods">${nx.ks.map(k=>{const a=amount(P[k]);return`<li><b>${P[k].n}</b><span class="amt">${a.a}<small>${a.s}</small></span></li>`}).join('')}</ul>
+    <div class="water"><h3>Watering</h3><ul>${w.s.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <button class="btn" data-done="${nx.id}">Mark as done</button>`;
+  }else $('next').innerHTML='<h2>All done</h2>';
+  const months=[];ev.forEach(e=>{const key=e.y+'-'+e.m;let g=months.find(x=>x.key===key);if(!g)months.push(g={key,y:e.y,m:e.m,ev:[]});g.ev.push(e)});
+  if(!openM)openM=new Set(months.slice(0,2).map(g=>g.key));
+  $('list').innerHTML=months.map(g=>{
+    const weeks=[];for(let wk=1;wk<=4;wk++){const d=nth(g.y,g.m,+st.wd,wk);weeks.push(g.ev.find(e=>e.wk===wk)||{rest:true,wk,d})}
+    const nT=g.ev.length,nR=weeks.filter(x=>x.rest).length,nD=g.ev.filter(e=>done.has(e.id)).length;
+    return`<details class="mon" data-key="${g.key}"${openM.has(g.key)?' open':''}><summary><h3>${MON[g.m]} ${g.y}</h3><span>${nT} treatment${nT>1?'s':''}${nR?' · '+nR+' rest':''}${nD?' · '+nD+' done':''}</span></summary>${weeks.map(e=>{
+      if(e.rest)return`<div class="ev rest${e.d<t0?' gone':''}"><span class="tick rst" aria-hidden="true">–</span><div class="d">${fmt(e.d).split(' ').slice(0,2).join(' ')}<small>Wk ${e.wk}</small></div><div><b>Rest week</b><div class="n">No products. Just mow and water as normal.</div></div></div>`;
+      const w=water(e.ks),dn=done.has(e.id);
+      return`<div class="ev${dn?' done':''}${e.d<t0?' past':''}">
+      <button class="tick" aria-pressed="${dn}" data-done="${e.id}" aria-label="Done ${fmt(e.d)}">✓</button>
+      <div class="d">${fmt(e.d).split(' ').slice(0,2).join(' ')}<small>Wk ${e.wk}</small></div>
+      <div><div class="chips">${e.ks.map(k=>`<span class="chip${P[k].k==='gran'?' g':''}">${P[k].n}</span>`).join('')}</div>
+      ${e.note?`<div class="n">${esc(e.note)}</div>`:''}
+      <div class="wa">${w.at===null?'No watering in':w.at===0?'Water in straight away · '+w.amt:'Water after 6 h, within 24 h · '+w.amt}</div></div>
+    </div>`}).join('')}</details>`}).join('');
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-done]');if(!b)return;
+  const id=b.dataset.done;done.has(id)?done.delete(id):done.add(id);save('lawn.done',[...done]);render();
+});
+$('set').addEventListener('input',()=>{
+  st={pal:st.pal,area:Math.max(1,+$('area').value||100),wd:+$('wd').value};save('lawn.settings',st);render();
+});
+
+const pad=n=>String(n).padStart(2,'0');
+const stamp=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';
+const ie=s=>s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+
+function renderProducts(){
+  const used=k=>[...new Set(S.filter(r=>r[2].includes(k)).map(r=>r[0]))].map(m=>MON[m].slice(0,3)).join(', ');
+  $('v-prod').innerHTML=Object.keys(P).map(k=>{const p=P[k],d=D[k],a=amount(p);
+    const per=p.r?(p.r[0]===p.r[1]?p.r[0]:p.r[0]+'–'+p.r[1])+' '+p.u:'See label';
+    return`<article class="pc"><div><h2>${p.n}</h2><span class="tag ${d.c}">${d.t}</span><p>${d.d}</p>
+    <dl><dt>Analysis</dt><dd>${d.a}</dd><dt>Rate</dt><dd>${per} per 100 m²</dd><dt>Your lawn</dt><dd>${a.a}${a.s?' · '+a.s:''} for ${st.area} m²</dd>
+    <dt>Watering</dt><dd>${wr(k)}</dd><dt>How often</dt><dd>${d.f}</dd><dt>On schedule</dt><dd>${used(k)}</dd></dl>
+    <a href="${U+d.u}">Product page ↗</a></div><img src="img/${k}.jpg" alt="${p.n} ${p.u==='kg'?'bag':'bottle'}" loading="lazy">${rating(k)}</article>`}).join('')+'<p class="pnote">Summaries written from each NZLA product page. Ratings are NZLA\u2019s own Liquid Fertiliser Rating System scores. Always check the label before you mix.</p>';
+}
+let mx=load('lawn.mix',{tank:16,rate:0,water:null,sel:[]});
+const LIQ=Object.keys(P).filter(k=>P[k].k!=='gran');
+function autoWater(){const ws=mx.sel.filter(k=>P[k].w).map(k=>P[k].w[0]);if(mx.sel.includes('humic'))ws.push(5);return ws.length?Math.max(...ws):5}
+function mixInit(){
+  $('mArea').value=st.area;$('mTank').value=mx.tank;$('mRate').value=mx.rate;$('mWater').value=mx.water??autoWater();
+  const up=events().filter(e=>e.d>=today()&&!done.has(e.id)).slice(0,3);
+  $('mPre').innerHTML=up.map((e,i)=>`<button data-pre="${i}">${fmt(e.d)}</button>`).join('');
+  $('mPre').onclick=ev=>{const b=ev.target.closest('[data-pre]');if(!b)return;mx.sel=[...up[+b.dataset.pre].ks];mx.water=null;saveMix();mixInit()};
+  $('mPick').innerHTML=Object.keys(P).map(k=>`<button data-k="${k}" aria-pressed="${mx.sel.includes(k)}">${P[k].n}</button>`).join('');
+  mixCalc();
+}
+function saveMix(){save('lawn.mix',mx)}
+function mixCalc(){
+  const area=st.area,tank=mx.tank,f=+mx.rate,w=+$('mWater').value||autoWater();
+  const liq=mx.sel.filter(k=>P[k].k!=='gran'),gran=mx.sel.filter(k=>P[k].k==='gran');
+  if(!mx.sel.length){$('mOut').innerHTML='<p class="sub">Pick a treatment day or tap some products above.</p>';return}
+  const rate=k=>{const r=P[k].r;return r?r[0]+(r[1]-r[0])*f:null};
+  const totW=area/100*w,cover=tank/w*100,full=Math.floor(area/cover),rem=area-full*cover,tanks=full+(rem>0.5?1:0);
+  const remL=rem/100*w;
+  let h='<h3 style="font-size:22px">Your mix</h3>';
+  if(liq.length){
+    h+=`<div class="big"><div><b>${num(totW)} L</b><span>total spray</span></div><div><b>${tanks}</b><span>tank${tanks===1?'':'s'}</span></div><div><b>${Math.round(cover)} m²</b><span>per full tank</span></div></div>`;
+    const cols=full>0&&rem>0.5;
+    h+=`<div class="scroll"><table class="mt"><thead><tr><th>Product</th>${full?`<th>Per full tank<br>(${num(tank)} L)</th>`:''}${rem>0.5?`<th>${full?'Last tank':'Tank'}<br>(${num(remL)} L)</th>`:''}<th>Total</th></tr></thead><tbody>`;
+    h+=liq.map(k=>{const r=rate(k);if(r===null)return`<tr><td>${P[k].n}</td>${full?'<td>label</td>':''}${rem>0.5?'<td>label</td>':''}<td>See label</td></tr>`;
+      return`<tr><td>${P[k].n}</td>${full?`<td>${qty(r*cover/100,'ml')}</td>`:''}${rem>0.5?`<td>${qty(r*rem/100,'ml')}</td>`:''}<td>${qty(r*area/100,'ml')}</td></tr>`}).join('');
+    h+='</tbody></table></div>';
+    const warns=[];
+    if(mx.sel.includes('humic')&&w<5)warns.push('Humic+ needs at least 1:100 with water — use 5 L or more per 100 m².');
+    liq.forEach(k=>{const p=P[k];if(p.w&&w<p.w[0])warns.push(`${p.n} wants at least ${p.w[0]} L of water per 100 m².`);if(p.w&&w>p.w[1]&&p.w[0]!==p.w[1])warns.push(`${p.n}: label range is ${p.w[0]}–${p.w[1]} L per 100 m². More water is fine for coverage but may run off.`)});
+    if(liq.includes('boost'))warns.push('Liquid Boost: no rate on the product page, so go by the label.');
+    if(warns.length)h+=`<div class="warn">${warns.join('<br>')}</div>`;
+  }
+  if(gran.length){h+=`<h3 style="font-size:20px;margin-top:16px">Granules to spread</h3><table class="mt"><tbody>${gran.map(k=>`<tr><td>${P[k].n}</td><td>${qty(rate(k)*area/100,'kg')}</td></tr>`).join('')}</tbody></table><p class="sub" style="margin-top:8px">Spread separately and water in thoroughly.</p>`}
+  $('mOut').innerHTML=h;
+}
+$('mPick').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;mx.sel=mx.sel.includes(k)?mx.sel.filter(x=>x!==k):[...mx.sel,k];b.setAttribute('aria-pressed',mx.sel.includes(k));if(mx.water===null)$('mWater').value=autoWater();saveMix();mixCalc()});
+$('mArea').addEventListener('input',()=>{const v=+$('mArea').value;if(v>0){st.area=v;save('lawn.settings',st);$('area').value=v;render()}mixCalc()});
+$('mTank').addEventListener('input',()=>{mx.tank=+$('mTank').value||16;saveMix();mixCalc()});
+$('mRate').addEventListener('change',()=>{mx.rate=+$('mRate').value;saveMix();mixCalc()});
+$('mWater').addEventListener('input',()=>{mx.water=+$('mWater').value||null;saveMix();mixCalc()});
+function route(){
+  const h=location.hash,v=h==='#products'?'prod':h==='#mix'?'mix':h==='#settings'?'set':'cal';
+  ['cal','mix','prod','set'].forEach(x=>{$('v-'+x).hidden=x!==v;const t=$('t-'+x);x===v?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current')});
+  if(v==='prod')renderProducts();if(v==='mix')mixInit();
+}
+addEventListener('hashchange',route);
+// swipe left/right between tabs
+const ORDER=['#calendar','#mix','#products'];
+let sx=0,sy=0,st0=0,sw=null,vEl=null,busy=false;
+const viewEl=()=>['v-cal','v-mix','v-prod','v-set'].map($).find(x=>!x.hidden);
+const curIdx=()=>{const h=location.hash||'#calendar';return h==='#settings'?-1:Math.max(0,ORDER.indexOf(h))};
+function target(dir){const i=curIdx();if(i<0)return dir>0?'#calendar':null;const j=i-dir;return j>=0&&j<ORDER.length?ORDER[j]:null}
+function enter(){const el=viewEl();if(!el)return;el.style.transition='none';el.style.transform='';el.style.opacity='0';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transition='opacity .26s ease';el.style.opacity=''}))}
+addEventListener('touchstart',e=>{
+  if(busy||e.touches.length!==1||e.target.closest('.scroll,input,select'))return sw=null;
+  sx=e.touches[0].clientX;sy=e.touches[0].clientY;st0=performance.now();sw='?';vEl=viewEl();
+},{passive:true});
+addEventListener('touchmove',e=>{
+  if(!sw)return;const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;
+  if(sw==='?'){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;sw=Math.abs(dx)>Math.abs(dy)*1.5?'x':null;if(!sw)return}
+  if(vEl){const can=target(dx>0?1:-1),x=can?dx*0.25:dx*0.08;vEl.style.transition='none';vEl.style.transform=`translateX(${x}px)`;vEl.style.opacity=String(can?Math.max(.25,1-Math.abs(dx)/(innerWidth*0.7)):1)}
+},{passive:true});
+addEventListener('touchend',e=>{
+  if(sw!=='x'){sw=null;return}
+  const dx=e.changedTouches[0].clientX-sx,v=Math.abs(dx)/Math.max(1,performance.now()-st0);sw=null;const el=vEl;if(!el)return;
+  const dir=dx>0?1:-1,to=target(dir);
+  if(to&&(Math.abs(dx)>innerWidth*0.28||(Math.abs(dx)>40&&v>0.5))){
+    busy=true;el.style.transition='opacity .16s ease-out';el.style.opacity='0';
+    setTimeout(()=>{el.style.transition='none';el.style.transform='';location.hash=to;route();scrollTo(0,0);enter();el.style.opacity='';busy=false},160);
+  }else{el.style.transition='transform .25s cubic-bezier(.2,.8,.2,1),opacity .25s ease';el.style.transform='';el.style.opacity=''}
+});
+addEventListener('touchcancel',()=>{if(vEl){vEl.style.transition='transform .2s';vEl.style.transform='';vEl.style.opacity=''}sw=null});
+addEventListener('claude:export',e=>e.detail.setRows('#list',events().map(v=>({Date:fmt(v.d),Week:v.wk,Products:v.ks.map(k=>P[k].n).join(', '),Watering:water(v.ks).s.join(' '),Done:done.has(v.id)?'Yes':''}))));
+applyPal();render();route();initSW();
+$('pals').addEventListener('click',e=>{const b=e.target.closest('[data-pal]');if(!b)return;st.pal=b.dataset.pal;save('lawn.settings',st);applyPal()});
+try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector('.mower').pauseAnimations()}catch(e){}
+}
+</script>
+</body>
+</html>
