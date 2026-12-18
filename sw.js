@@ -1,5 +1,5 @@
 // Daddy Keen's Lawn Calendar - service worker: keeps an offline copy of the app.
-const CACHE = 'dkl-v6';
+const CACHE = 'dkl-v7';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/icon-maskable-512.png', 'icons/icon-maskable-192.png',
   ...['amino','asn','asr','boost','charger','grub','humic','iron','liqn','nurture','restore','root','starter','wetter'].map(k => `img/${k}.jpg`)];
 
@@ -13,6 +13,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  if (new URL(req.url).pathname.endsWith('version.json')) return;   // always ask GitHub, never the saved copy
   if (req.mode === 'navigate' || req.destination === 'document') {
     e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put('index.html', c)); return r; })
       .catch(() => caches.match('index.html')));
