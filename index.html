@@ -267,12 +267,12 @@ table.mt{width:100%;border-collapse:collapse;font-size:15px}
 .mon summary h3::before{content:'▸';display:inline-block;width:1em;transition:transform .15s}
 .mon[open] summary h3::before{transform:rotate(90deg)}
 .mon summary span{font-size:13px;color:var(--mute);text-align:end}
-.ev.rest{opacity:.75}
+.ev.rest>:not(.cuw){opacity:.75}
 .ev.rest b{font-weight:600}
-.ev.rest.gone{opacity:.4}
+.ev.rest.gone>:not(.cuw){opacity:.4}
 .tick.rst{display:flex;align-items:center;justify-content:center;color:var(--mute);border-style:dashed}
 .ev{display:grid;grid-template-columns:44px 64px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
-.ev.done{opacity:.5}
+.ev.done>:not(.cuw){opacity:.5}
 .ev.past:not(.done) .d{color:#c0392b}
 .ev .d{font-weight:600;line-height:1.2}
 .ev .d small{display:block;color:var(--mute);font-weight:400;font-size:13px}
@@ -292,10 +292,14 @@ table.mt{width:100%;border-collapse:collapse;font-size:15px}
 .addbtn{background:var(--acc);color:var(--onacc);min-height:40px;padding:0 12px;font-size:14px;flex:none;white-space:nowrap}
 .mon summary h3 .star{color:#f2b705;font-size:.85em;margin-left:6px;text-align:start}
 .mon[open] summary h3 .star{display:none}
-.ev.cust{grid-template-columns:44px 64px minmax(0,1fr) 40px}
-.ev.cust b{font-weight:600}
-.ev.cust b::before{content:'\2605';color:#f2b705;margin-right:5px}
-.edit{width:40px;height:40px;padding:0;background:transparent;color:var(--mute);font-size:18px;border:2px solid var(--line);border-radius:10px}
+.cuw{grid-column:2/-1;display:grid;gap:8px;border-top:1px dashed var(--line);padding-top:8px}
+.cu{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:10px;align-items:start}
+.cu .tick{width:34px;height:34px;font-size:17px;border-radius:9px}
+.cu b{font-weight:600}
+.cu b::before{content:'\2605';color:#f2b705;margin-right:5px}
+.cu small{margin-left:8px;color:var(--mute);font-size:13px}
+.cu.done b,.cu.done small,.cu.done .n{opacity:.55}
+.edit{width:34px;height:34px;padding:0;background:transparent;color:var(--mute);font-size:18px;border:2px solid var(--line);border-radius:10px}
 </style>
     <div class="yh"><h2>The year ahead</h2><button class="addbtn" id="addEv">+ Add to calendar</button></div>
     <div id="list"></div>
@@ -472,7 +476,7 @@ function applyPal(){
 }
 function initSW(){if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
 // ---- Update banner: bump APP_VERSION here and in version.json with every release ----
-const APP_VERSION='11';
+const APP_VERSION='12';
 async function checkUpdate(){
   try{
     const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
@@ -507,10 +511,10 @@ function render(){
   $('list').innerHTML=months.map(g=>{
     const weeks=[];for(let wk=1;wk<=4;wk++){const d=nth(g.y,g.m,+st.wd,wk);weeks.push(g.ev.find(e=>e.wk===wk)||{rest:true,wk,d})}
     const nT=g.ev.length,nR=weeks.filter(x=>x.rest).length,nD=g.ev.filter(e=>done.has(e.id)).length,nC=g.cu.length;
-    const rows=[...weeks,...g.cu].sort((a,b)=>a.d-b.d||(a.cust?1:0)-(b.cust?1:0));
-    return`<details class="mon" data-key="${g.key}"${openM.has(g.key)?' open':''}><summary><h3>${MON[g.m]} ${g.y}${nC?'<span class="star" aria-label="Has your own entries">\u2605</span>':''}</h3><span>${nT} treatment${nT>1?'s':''}${nR?' · '+nR+' rest':''}${nC?' · '+nC+' added':''}${nD?' · '+nD+' done':''}</span></summary>${rows.map(e=>{
-      if(e.cust)return`<div class="ev cust${e.done?' done':''}"><button class="tick" aria-pressed="${!!e.done}" data-cdone="${e.id}" aria-label="Done ${esc(e.name)}">✓</button><div class="d">${fmt(e.d).split(' ').slice(0,2).join(' ')}<small>Wk ${e.wk}</small></div><div><b>${esc(e.name)}</b>${e.desc?`<div class="n">${esc(e.desc)}</div>`:''}</div><button class="edit" data-cedit="${e.id}" aria-label="Edit ${esc(e.name)}">✎</button></div>`;
-      if(e.rest)return`<div class="ev rest${e.d<t0?' gone':''}"><span class="tick rst" aria-hidden="true">–</span><div class="d">${fmt(e.d).split(' ').slice(0,2).join(' ')}<small>Wk ${e.wk}</small></div><div><b>Rest week</b><div class="n">No products. Just mow and water as normal.</div></div></div>`;
+    const cuBlock=wk=>{const list=g.cu.filter(c=>c.wk===wk).sort((a,b)=>a.d-b.d);if(!list.length)return'';
+      return`<div class="cuw">${list.map(c=>`<div class="cu${c.done?' done':''}"><button class="tick" aria-pressed="${!!c.done}" data-cdone="${c.id}" aria-label="Done ${esc(c.name)}">✓</button><div><b>${esc(c.name)}</b><small>${fmt(c.d).split(' ').slice(0,2).join(' ')}</small>${c.desc?`<div class="n">${esc(c.desc)}</div>`:''}</div><button class="edit" data-cedit="${c.id}" aria-label="Edit ${esc(c.name)}">✎</button></div>`).join('')}</div>`};
+    return`<details class="mon" data-key="${g.key}"${openM.has(g.key)?' open':''}><summary><h3>${MON[g.m]} ${g.y}${nC?'<span class="star" aria-label="Has your own entries">\u2605</span>':''}</h3><span>${nT} treatment${nT>1?'s':''}${nR?' · '+nR+' rest':''}${nC?' · '+nC+' added':''}${nD?' · '+nD+' done':''}</span></summary>${weeks.map(e=>{
+      if(e.rest)return`<div class="ev rest${e.d<t0?' gone':''}"><span class="tick rst" aria-hidden="true">–</span><div class="d">${fmt(e.d).split(' ').slice(0,2).join(' ')}<small>Wk ${e.wk}</small></div><div><b>Rest week</b><div class="n">No products. Just mow and water as normal.</div></div>${cuBlock(e.wk)}</div>`;
       const w=water(e.ks),dn=done.has(e.id);
       return`<div class="ev${dn?' done':''}${e.d<t0?' past':''}">
       <button class="tick" aria-pressed="${dn}" data-done="${e.id}" aria-label="Done ${fmt(e.d)}">✓</button>
@@ -518,6 +522,7 @@ function render(){
       <div><div class="chips">${e.ks.map(k=>`<span class="chip${P[k].k==='gran'?' g':''}">${P[k].n}</span>`).join('')}</div>
       ${e.note?`<div class="n">${esc(e.note)}</div>`:''}
       <div class="wa">${w.at===null?'No watering in':w.at===0?'Water in straight away · '+w.amt:'Water after 6 h, within 24 h · '+w.amt}</div></div>
+      ${cuBlock(e.wk)}
     </div>`}).join('')}</details>`}).join('');
 }
 let cust=load('lawn.custom',[]);
