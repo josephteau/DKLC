@@ -41,8 +41,8 @@ header p{margin:4px 0 0;color:rgb(255 255 255/.78)}
 header .wrap{position:relative}
 .tabs .mower{position:absolute;left:auto;right:16px;bottom:-15px;width:552px;height:120px;color:var(--fig);pointer-events:none}
 @media(max-width:700px){.tabs .mower{width:396px;height:86px;bottom:-11px}}
-@media(max-width:560px){header .wrap{padding-bottom:44px}.tabs .mower{width:276px;height:60px;bottom:-4px}}
-@media(max-width:400px){header .wrap{padding-bottom:44px}.tabs .mower{width:239px;height:52px;right:16px;bottom:-4px}.tabs a{padding:0 11px;font-size:15px}}
+@media(max-width:560px){header .wrap{padding-bottom:calc((100vw - 32px)*90/414 + 6px)}.tabs .mower{left:16px;right:16px;width:calc(100% - 32px);height:auto;aspect-ratio:414/90;bottom:-6px}}
+@media(max-width:400px){.tabs a{padding:0 11px;font-size:15px}}
 
 .gear{position:absolute;top:0;right:16px;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;border:2px solid rgb(255 255 255/.35)}
 .gear svg{position:static;width:24px;height:24px}
@@ -62,7 +62,7 @@ body{transition:padding-top .3s ease}
   <div class="wrap">
     <h1>Daddy Keen's<br>Lawn Calendar</h1>
     <p id="sub">NZ Lawn Addicts application guide</p>
-    <nav class="tabs" aria-label="Views"><a href="#calendar" id="t-cal">Calendar</a><a href="#mix" id="t-mix">Mix</a><a href="#products" id="t-prod">Products</a><svg class="mower" viewBox="-200 0 414 90" role="img" aria-label="Lawn mower cutting grass">
+    <nav class="tabs" aria-label="Views"><a href="#calendar" id="t-cal">Calendar</a><a href="#mix" id="t-mix">Mix</a><a href="#products" id="t-prod">Products</a><a href="#gallery" id="t-gal">Gallery</a><svg class="mower" viewBox="-200 0 414 90" role="img" aria-label="Lawn mower cutting grass">
       <linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="var(--blade)" stop-opacity="0"/><stop offset=".45" stop-color="var(--blade)"/><stop offset=".89" stop-color="var(--blade)"/><stop offset="1" stop-color="var(--blade)" stop-opacity="0"/></linearGradient><mask id="tailm" maskUnits="userSpaceOnUse" x="-200" y="0" width="414" height="90"><rect x="-200" y="0" width="234" height="90" fill="url(#fadeW)"/></mask><linearGradient id="fadeW" gradientUnits="userSpaceOnUse" x1="-200" x2="34"><stop offset="0.000" stop-color="#fff" stop-opacity="0"/><stop offset="0.709" stop-color="#fff" stop-opacity="1"/><stop offset="0.923" stop-color="#fff" stop-opacity="1"/><stop offset="1.000" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="gc"><rect x="-200" y="30" width="234" height="60"/></clipPath><g mask="url(#tailm)"><g clip-path="url(#gc)" fill="var(--blade)" opacity=".8"><g><animateTransform attributeName="transform" type="translate" values="0 0;-30 0" dur="1.0s" repeatCount="indefinite"/><g transform="translate(0 87)"><g><animateTransform attributeName="transform" type="skewX" values="-3;3;-3" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/><g transform="translate(0 -87)"><path d="M-200.0 87 Q-199.4 83.8 -199.5 81.2 Q-198.9 84.1 -198.1 87 Z"/><path d="M-197.7 87 Q-197.0 83.4 -197.0 80.5 Q-196.4 83.7 -195.6 87 Z"/><path d="M-195.0 87 Q-193.6 83.7 -192.6 80.9 Q-193.1 84.0 -192.8 87 Z"/><path d="M-192.5 87 Q-191.7 83.6 -191.7 80.8 Q-191.0 83.9 -190.0 87 Z"/><path d="M-190.0 87 Q-189.0 83.8 -188.4 81.2 Q-188.6 84.1 -188.1 87 Z"/><path d="M-187.3 87 Q-186.4 83.3 -186.3 80.3 Q-185.8 83.7 -184.8 87 Z"/><path d="M-184.8 87 Q-183.9 83.4 -183.6 80.5 Q-183.4 83.7 -182.7 87 Z"/><path d="M-182.4 87 Q-181.6 84.2 -181.6 82.0 Q-180.9 84.5 -179.8 87 Z"/><path d="M-179.9 87 Q-178.5 83.7 -177.5 81.1 Q-178.0 84.0 -177.6 87 Z"/><path d="M-176.9 87 Q-176.0 83.9 -176.1 81.3 Q-175.4 84.1 -174.3 87 Z"/><path d="M-174.6 87 Q-173.4 83.4 -172.9 80.4 Q-172.8 83.7 -172.0 87 Z"/><path d="M-171.7 87 Q-171.3 83.5 -171.7 80.7 Q-170.8 83.8 -169.9 87 Z"/><path d="M-170.0 87 Q-169.4 83.8 -169.5 81.2 Q-168.9 84.1 -168.1 87 Z"/><path d="M-167.7 87 Q-167.0 83.4 -167.0 80.5 Q-166.4 83.7 -165.6 87 Z"/><path d="M-165.0 87 Q-163.6 83.7 -162.6 80.9 Q-163.1 84.0 -162.8 87 Z"/><path d="M-162.5 87 Q-161.7 83.6 -161.7 80.8 Q-161.0 83.9 -160.0 87 Z"/><path d="M-160.0 87 Q-159.0 83.8 -158.4 81.2 Q-158.6 84.1 -158.1 87 Z"/><path d="M-157.3 87 Q-156.4 83.3 -156.3 80.3 Q-155.8 83.7 -154.8 87 Z"/><path d="M-154.8 87 Q-153.9 83.4 -153.6 80.5 Q-153.4 83.7 -152.7 87 Z"/><path d="M-152.4 87 Q-151.6 84.2 -151.6 82.0 Q-150.9 84.5 -149.8 87 Z"/><path d="M-149.9 87 Q-148.5 83.7 -147.5 81.1 Q-148.0 84.0 -147.6 87 Z"/><path d="M-146.9 87 Q-146.0 83.9 -146.1 81.3 Q-145.4 84.1 -144.3 87 Z"/><path d="M-144.6 87 Q-143.4 83.4 -142.9 80.4 Q-142.8 83.7 -142.0 87 Z"/><path d="M-141.7 87 Q-141.3 83.5 -141.7 80.7 Q-140.8 83.8 -139.9 87 Z"/><path d="M-140.0 87 Q-139.4 83.8 -139.5 81.2 Q-138.9 84.1 -138.1 87 Z"/><path d="M-137.7 87 Q-137.0 83.4 -137.0 80.5 Q-136.4 83.7 -135.6 87 Z"/><path d="M-135.0 87 Q-133.6 83.7 -132.6 80.9 Q-133.1 84.0 -132.8 87 Z"/><path d="M-132.5 87 Q-131.7 83.6 -131.7 80.8 Q-131.0 83.9 -130.0 87 Z"/><path d="M-130.0 87 Q-129.0 83.8 -128.4 81.2 Q-128.6 84.1 -128.1 87 Z"/><path d="M-127.3 87 Q-126.4 83.3 -126.3 80.3 Q-125.8 83.7 -124.8 87 Z"/><path d="M-124.8 87 Q-123.9 83.4 -123.6 80.5 Q-123.4 83.7 -122.7 87 Z"/><path d="M-122.4 87 Q-121.6 84.2 -121.6 82.0 Q-120.9 84.5 -119.8 87 Z"/><path d="M-119.9 87 Q-118.5 83.7 -117.5 81.1 Q-118.0 84.0 -117.6 87 Z"/><path d="M-116.9 87 Q-116.0 83.9 -116.1 81.3 Q-115.4 84.1 -114.3 87 Z"/><path d="M-114.6 87 Q-113.4 83.4 -112.9 80.4 Q-112.8 83.7 -112.0 87 Z"/><path d="M-111.7 87 Q-111.3 83.5 -111.7 80.7 Q-110.8 83.8 -109.9 87 Z"/><path d="M-110.0 87 Q-109.4 83.8 -109.5 81.2 Q-108.9 84.1 -108.1 87 Z"/><path d="M-107.7 87 Q-107.0 83.4 -107.0 80.5 Q-106.4 83.7 -105.6 87 Z"/><path d="M-105.0 87 Q-103.6 83.7 -102.6 80.9 Q-103.1 84.0 -102.8 87 Z"/><path d="M-102.5 87 Q-101.7 83.6 -101.7 80.8 Q-101.0 83.9 -100.0 87 Z"/><path d="M-100.0 87 Q-99.0 83.8 -98.4 81.2 Q-98.6 84.1 -98.1 87 Z"/><path d="M-97.3 87 Q-96.4 83.3 -96.3 80.3 Q-95.8 83.7 -94.8 87 Z"/><path d="M-94.8 87 Q-93.9 83.4 -93.6 80.5 Q-93.4 83.7 -92.7 87 Z"/><path d="M-92.4 87 Q-91.6 84.2 -91.6 82.0 Q-90.9 84.5 -89.8 87 Z"/><path d="M-89.9 87 Q-88.5 83.7 -87.5 81.1 Q-88.0 84.0 -87.6 87 Z"/><path d="M-86.9 87 Q-86.0 83.9 -86.1 81.3 Q-85.4 84.1 -84.3 87 Z"/><path d="M-84.6 87 Q-83.4 83.4 -82.9 80.4 Q-82.8 83.7 -82.0 87 Z"/><path d="M-81.7 87 Q-81.3 83.5 -81.7 80.7 Q-80.8 83.8 -79.9 87 Z"/><path d="M-80.0 87 Q-79.4 83.8 -79.5 81.2 Q-78.9 84.1 -78.1 87 Z"/><path d="M-77.7 87 Q-77.0 83.4 -77.0 80.5 Q-76.4 83.7 -75.6 87 Z"/><path d="M-75.0 87 Q-73.6 83.7 -72.6 80.9 Q-73.1 84.0 -72.8 87 Z"/><path d="M-72.5 87 Q-71.7 83.6 -71.7 80.8 Q-71.0 83.9 -70.0 87 Z"/><path d="M-70.0 87 Q-69.0 83.8 -68.4 81.2 Q-68.6 84.1 -68.1 87 Z"/><path d="M-67.3 87 Q-66.4 83.3 -66.3 80.3 Q-65.8 83.7 -64.8 87 Z"/><path d="M-64.8 87 Q-63.9 83.4 -63.6 80.5 Q-63.4 83.7 -62.7 87 Z"/><path d="M-62.4 87 Q-61.6 84.2 -61.6 82.0 Q-60.9 84.5 -59.8 87 Z"/><path d="M-59.9 87 Q-58.5 83.7 -57.5 81.1 Q-58.0 84.0 -57.6 87 Z"/><path d="M-56.9 87 Q-56.0 83.9 -56.1 81.3 Q-55.4 84.1 -54.3 87 Z"/><path d="M-54.6 87 Q-53.4 83.4 -52.9 80.4 Q-52.8 83.7 -52.0 87 Z"/><path d="M-51.7 87 Q-51.3 83.5 -51.7 80.7 Q-50.8 83.8 -49.9 87 Z"/><path d="M-50.0 87 Q-49.4 83.8 -49.5 81.2 Q-48.9 84.1 -48.1 87 Z"/><path d="M-47.7 87 Q-47.0 83.4 -47.0 80.5 Q-46.4 83.7 -45.6 87 Z"/><path d="M-45.0 87 Q-43.6 83.7 -42.6 80.9 Q-43.1 84.0 -42.8 87 Z"/><path d="M-42.5 87 Q-41.7 83.6 -41.7 80.8 Q-41.0 83.9 -40.0 87 Z"/><path d="M-40.0 87 Q-39.0 83.8 -38.4 81.2 Q-38.6 84.1 -38.1 87 Z"/><path d="M-37.3 87 Q-36.4 83.3 -36.3 80.3 Q-35.8 83.7 -34.8 87 Z"/><path d="M-34.8 87 Q-33.9 83.4 -33.6 80.5 Q-33.4 83.7 -32.7 87 Z"/><path d="M-32.4 87 Q-31.6 84.2 -31.6 82.0 Q-30.9 84.5 -29.8 87 Z"/><path d="M-29.9 87 Q-28.5 83.7 -27.5 81.1 Q-28.0 84.0 -27.6 87 Z"/><path d="M-26.9 87 Q-26.0 83.9 -26.1 81.3 Q-25.4 84.1 -24.3 87 Z"/><path d="M-24.6 87 Q-23.4 83.4 -22.9 80.4 Q-22.8 83.7 -22.0 87 Z"/><path d="M-21.7 87 Q-21.3 83.5 -21.7 80.7 Q-20.8 83.8 -19.9 87 Z"/><path d="M-20.0 87 Q-19.4 83.8 -19.5 81.2 Q-18.9 84.1 -18.1 87 Z"/><path d="M-17.7 87 Q-17.0 83.4 -17.0 80.5 Q-16.4 83.7 -15.6 87 Z"/><path d="M-15.0 87 Q-13.6 83.7 -12.6 80.9 Q-13.1 84.0 -12.8 87 Z"/><path d="M-12.5 87 Q-11.7 83.6 -11.7 80.8 Q-11.0 83.9 -10.0 87 Z"/><path d="M-10.0 87 Q-9.0 83.8 -8.4 81.2 Q-8.6 84.1 -8.1 87 Z"/><path d="M-7.3 87 Q-6.4 83.3 -6.3 80.3 Q-5.8 83.7 -4.8 87 Z"/><path d="M-4.8 87 Q-3.9 83.4 -3.6 80.5 Q-3.4 83.7 -2.7 87 Z"/><path d="M-2.4 87 Q-1.6 84.2 -1.6 82.0 Q-0.9 84.5 0.2 87 Z"/><path d="M0.1 87 Q1.5 83.7 2.5 81.1 Q2.0 84.0 2.4 87 Z"/><path d="M3.1 87 Q4.0 83.9 3.9 81.3 Q4.6 84.1 5.7 87 Z"/><path d="M5.4 87 Q6.6 83.4 7.1 80.4 Q7.2 83.7 8.0 87 Z"/><path d="M8.3 87 Q8.7 83.5 8.3 80.7 Q9.2 83.8 10.1 87 Z"/><path d="M10.0 87 Q10.6 83.8 10.5 81.2 Q11.1 84.1 11.9 87 Z"/><path d="M12.3 87 Q13.0 83.4 13.0 80.5 Q13.6 83.7 14.4 87 Z"/><path d="M15.0 87 Q16.4 83.7 17.4 80.9 Q16.9 84.0 17.2 87 Z"/><path d="M17.5 87 Q18.3 83.6 18.3 80.8 Q19.0 83.9 20.0 87 Z"/><path d="M20.0 87 Q21.0 83.8 21.6 81.2 Q21.4 84.1 21.9 87 Z"/><path d="M22.7 87 Q23.6 83.3 23.7 80.3 Q24.2 83.7 25.2 87 Z"/><path d="M25.2 87 Q26.1 83.4 26.4 80.5 Q26.6 83.7 27.3 87 Z"/><path d="M27.6 87 Q28.4 84.2 28.4 82.0 Q29.1 84.5 30.2 87 Z"/><path d="M30.1 87 Q31.5 83.7 32.5 81.1 Q32.0 84.0 32.4 87 Z"/><path d="M33.1 87 Q34.0 83.9 33.9 81.3 Q34.6 84.1 35.7 87 Z"/><path d="M35.4 87 Q36.6 83.4 37.1 80.4 Q37.2 83.7 38.0 87 Z"/><path d="M38.3 87 Q38.7 83.5 38.3 80.7 Q39.2 83.8 40.1 87 Z"/><path d="M40.0 87 Q40.6 83.8 40.5 81.2 Q41.1 84.1 41.9 87 Z"/><path d="M42.3 87 Q43.0 83.4 43.0 80.5 Q43.6 83.7 44.4 87 Z"/><path d="M45.0 87 Q46.4 83.7 47.4 80.9 Q46.9 84.0 47.2 87 Z"/><path d="M47.5 87 Q48.3 83.6 48.3 80.8 Q49.0 83.9 50.0 87 Z"/><path d="M50.0 87 Q51.0 83.8 51.6 81.2 Q51.4 84.1 51.9 87 Z"/><path d="M52.7 87 Q53.6 83.3 53.7 80.3 Q54.2 83.7 55.2 87 Z"/><path d="M55.2 87 Q56.1 83.4 56.4 80.5 Q56.6 83.7 57.3 87 Z"/><path d="M57.6 87 Q58.4 84.2 58.4 82.0 Q59.1 84.5 60.2 87 Z"/><path d="M60.1 87 Q61.5 83.7 62.5 81.1 Q62.0 84.0 62.4 87 Z"/><path d="M63.1 87 Q64.0 83.9 63.9 81.3 Q64.6 84.1 65.7 87 Z"/><path d="M65.4 87 Q66.6 83.4 67.1 80.4 Q67.2 83.7 68.0 87 Z"/><path d="M68.3 87 Q68.7 83.5 68.3 80.7 Q69.2 83.8 70.1 87 Z"/></g></g></g></g></g></g><clipPath id="gu"><rect x="14" y="30" width="70" height="60"/></clipPath><g mask="url(#underm)"><g clip-path="url(#gu)" fill="var(--blade)" opacity="0.9"><g><animateTransform attributeName="transform" type="translate" values="0 0;-30 0" dur="1.0s" repeatCount="indefinite"/><g transform="translate(0 87)"><g><animateTransform attributeName="transform" type="skewX" values="-4;4;-4" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/><g transform="translate(0 -87)"><path d="M14.0 87 Q14.5 82.1 14.3 78.0 Q15.1 82.5 16.1 87 Z"/><path d="M16.1 87 Q16.5 82.9 16.1 79.6 Q17.1 83.3 18.1 87 Z"/><path d="M18.5 87 Q19.6 83.1 20.3 79.9 Q20.0 83.4 20.3 87 Z"/><path d="M20.7 87 Q21.6 83.0 21.8 79.7 Q22.2 83.4 23.1 87 Z"/><path d="M22.9 87 Q24.2 82.3 25.1 78.4 Q24.6 82.7 24.8 87 Z"/><path d="M25.6 87 Q26.9 82.4 27.6 78.7 Q27.4 82.9 27.9 87 Z"/><path d="M28.0 87 Q28.5 83.3 28.3 80.2 Q29.0 83.6 29.9 87 Z"/><path d="M30.1 87 Q30.8 83.2 30.7 80.1 Q31.4 83.5 32.3 87 Z"/><path d="M32.7 87 Q33.9 82.1 34.7 78.1 Q34.3 82.6 34.6 87 Z"/><path d="M35.4 87 Q35.9 83.1 35.6 79.9 Q36.4 83.5 37.4 87 Z"/><path d="M37.8 87 Q38.5 83.3 38.4 80.4 Q39.1 83.7 40.0 87 Z"/><path d="M40.5 87 Q41.3 82.8 41.5 79.3 Q41.9 83.2 42.6 87 Z"/><path d="M42.6 87 Q44.0 82.0 45.0 77.9 Q44.5 82.4 45.0 87 Z"/><path d="M44.0 87 Q44.5 82.1 44.3 78.0 Q45.1 82.5 46.1 87 Z"/><path d="M46.1 87 Q46.5 82.9 46.1 79.6 Q47.1 83.3 48.1 87 Z"/><path d="M48.5 87 Q49.6 83.1 50.3 79.9 Q50.0 83.4 50.3 87 Z"/><path d="M50.7 87 Q51.6 83.0 51.8 79.7 Q52.2 83.4 53.1 87 Z"/><path d="M52.9 87 Q54.2 82.3 55.1 78.4 Q54.6 82.7 54.8 87 Z"/><path d="M55.6 87 Q56.9 82.4 57.6 78.7 Q57.4 82.9 57.9 87 Z"/><path d="M58.0 87 Q58.5 83.3 58.3 80.2 Q59.0 83.6 59.9 87 Z"/><path d="M60.1 87 Q60.8 83.2 60.7 80.1 Q61.4 83.5 62.3 87 Z"/><path d="M62.7 87 Q63.9 82.1 64.7 78.1 Q64.3 82.6 64.6 87 Z"/><path d="M65.4 87 Q65.9 83.1 65.6 79.9 Q66.4 83.5 67.4 87 Z"/><path d="M67.8 87 Q68.5 83.3 68.4 80.4 Q69.1 83.7 70.0 87 Z"/><path d="M70.5 87 Q71.3 82.8 71.5 79.3 Q71.9 83.2 72.6 87 Z"/><path d="M72.6 87 Q74.0 82.0 75.0 77.9 Q74.5 82.4 75.0 87 Z"/><path d="M74.0 87 Q74.5 82.1 74.3 78.0 Q75.1 82.5 76.1 87 Z"/><path d="M76.1 87 Q76.5 82.9 76.1 79.6 Q77.1 83.3 78.1 87 Z"/><path d="M78.5 87 Q79.6 83.1 80.3 79.9 Q80.0 83.4 80.3 87 Z"/><path d="M80.7 87 Q81.6 83.0 81.8 79.7 Q82.2 83.4 83.1 87 Z"/><path d="M82.9 87 Q84.2 82.3 85.1 78.4 Q84.6 82.7 84.8 87 Z"/><path d="M85.6 87 Q86.9 82.4 87.6 78.7 Q87.4 82.9 87.9 87 Z"/><path d="M88.0 87 Q88.5 83.3 88.3 80.2 Q89.0 83.6 89.9 87 Z"/><path d="M90.1 87 Q90.8 83.2 90.7 80.1 Q91.4 83.5 92.3 87 Z"/><path d="M92.7 87 Q93.9 82.1 94.7 78.1 Q94.3 82.6 94.6 87 Z"/><path d="M95.4 87 Q95.9 83.1 95.6 79.9 Q96.4 83.5 97.4 87 Z"/><path d="M97.8 87 Q98.5 83.3 98.4 80.4 Q99.1 83.7 100.0 87 Z"/><path d="M100.5 87 Q101.3 82.8 101.5 79.3 Q101.9 83.2 102.6 87 Z"/><path d="M102.6 87 Q104.0 82.0 105.0 77.9 Q104.5 82.4 105.0 87 Z"/><path d="M104.0 87 Q104.5 82.1 104.3 78.0 Q105.1 82.5 106.1 87 Z"/><path d="M106.1 87 Q106.5 82.9 106.1 79.6 Q107.1 83.3 108.1 87 Z"/><path d="M108.5 87 Q109.6 83.1 110.3 79.9 Q110.0 83.4 110.3 87 Z"/><path d="M110.7 87 Q111.6 83.0 111.8 79.7 Q112.2 83.4 113.1 87 Z"/><path d="M112.9 87 Q114.2 82.3 115.1 78.4 Q114.6 82.7 114.8 87 Z"/><path d="M115.6 87 Q116.9 82.4 117.6 78.7 Q117.4 82.9 117.9 87 Z"/><path d="M118.0 87 Q118.5 83.3 118.3 80.2 Q119.0 83.6 119.9 87 Z"/><path d="M120.1 87 Q120.8 83.2 120.7 80.1 Q121.4 83.5 122.3 87 Z"/><path d="M122.7 87 Q123.9 82.1 124.7 78.1 Q124.3 82.6 124.6 87 Z"/><path d="M125.4 87 Q125.9 83.1 125.6 79.9 Q126.4 83.5 127.4 87 Z"/><path d="M127.8 87 Q128.5 83.3 128.4 80.4 Q129.1 83.7 130.0 87 Z"/><path d="M130.5 87 Q131.3 82.8 131.5 79.3 Q131.9 83.2 132.6 87 Z"/><path d="M132.6 87 Q134.0 82.0 135.0 77.9 Q134.5 82.4 135.0 87 Z"/></g></g></g></g></g></g><rect x="-200" y="86.4" width="414" height="1.6" fill="url(#fadeL)" opacity=".55"/>
       <g mask="url(#tallm)"><g clip-path="url(#gt)" fill="var(--blade)" opacity="0.95"><g><animateTransform attributeName="transform" type="translate" values="0 0;-30 0" dur="1.0s" repeatCount="indefinite"/><g transform="translate(0 87)"><g><animateTransform attributeName="transform" type="skewX" values="-6;6;-6" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/><g transform="translate(0 -87)"><path d="M63.0 87 Q63.9 79.0 63.8 72.4 Q64.6 79.7 65.9 87 Z"/><path d="M66.2 87 Q68.5 79.6 70.4 73.5 Q69.0 80.3 69.1 87 Z"/><path d="M68.8 87 Q70.4 77.4 71.6 69.5 Q71.0 78.3 71.3 87 Z"/><path d="M71.6 87 Q71.8 77.6 70.9 70.0 Q72.6 78.5 74.2 87 Z"/><path d="M75.2 87 Q76.6 79.8 77.2 74.0 Q77.4 80.5 78.3 87 Z"/><path d="M78.6 87 Q80.1 77.5 80.9 69.7 Q80.9 78.3 81.7 87 Z"/><path d="M81.3 87 Q82.4 77.1 82.7 68.9 Q83.2 78.0 84.2 87 Z"/><path d="M84.4 87 Q86.2 79.7 87.4 73.7 Q86.8 80.4 87.3 87 Z"/><path d="M88.0 87 Q89.1 78.0 89.5 70.7 Q89.8 78.8 90.6 87 Z"/><path d="M91.5 87 Q93.3 79.4 94.4 73.2 Q93.9 80.1 94.4 87 Z"/><path d="M93.0 87 Q93.9 79.0 93.8 72.4 Q94.6 79.7 95.9 87 Z"/><path d="M96.2 87 Q98.5 79.6 100.4 73.5 Q99.0 80.3 99.1 87 Z"/><path d="M98.8 87 Q100.4 77.4 101.6 69.5 Q101.0 78.3 101.3 87 Z"/><path d="M101.6 87 Q101.8 77.6 100.9 70.0 Q102.6 78.5 104.2 87 Z"/><path d="M105.2 87 Q106.6 79.8 107.2 74.0 Q107.4 80.5 108.3 87 Z"/><path d="M108.6 87 Q110.1 77.5 110.9 69.7 Q110.9 78.3 111.7 87 Z"/><path d="M111.3 87 Q112.4 77.1 112.7 68.9 Q113.2 78.0 114.2 87 Z"/><path d="M114.4 87 Q116.2 79.7 117.4 73.7 Q116.8 80.4 117.3 87 Z"/><path d="M118.0 87 Q119.1 78.0 119.5 70.7 Q119.8 78.8 120.6 87 Z"/><path d="M121.5 87 Q123.3 79.4 124.4 73.2 Q123.9 80.1 124.4 87 Z"/><path d="M123.0 87 Q123.9 79.0 123.8 72.4 Q124.6 79.7 125.9 87 Z"/><path d="M126.2 87 Q128.5 79.6 130.4 73.5 Q129.0 80.3 129.1 87 Z"/><path d="M128.8 87 Q130.4 77.4 131.6 69.5 Q131.0 78.3 131.3 87 Z"/><path d="M131.6 87 Q131.8 77.6 130.9 70.0 Q132.6 78.5 134.2 87 Z"/><path d="M135.2 87 Q136.6 79.8 137.2 74.0 Q137.4 80.5 138.3 87 Z"/><path d="M138.6 87 Q140.1 77.5 140.9 69.7 Q140.9 78.3 141.7 87 Z"/><path d="M141.3 87 Q142.4 77.1 142.7 68.9 Q143.2 78.0 144.2 87 Z"/><path d="M144.4 87 Q146.2 79.7 147.4 73.7 Q146.8 80.4 147.3 87 Z"/><path d="M148.0 87 Q149.1 78.0 149.5 70.7 Q149.8 78.8 150.6 87 Z"/><path d="M151.5 87 Q153.3 79.4 154.4 73.2 Q153.9 80.1 154.4 87 Z"/><path d="M153.0 87 Q153.9 79.0 153.8 72.4 Q154.6 79.7 155.9 87 Z"/><path d="M156.2 87 Q158.5 79.6 160.4 73.5 Q159.0 80.3 159.1 87 Z"/><path d="M158.8 87 Q160.4 77.4 161.6 69.5 Q161.0 78.3 161.3 87 Z"/><path d="M161.6 87 Q161.8 77.6 160.9 70.0 Q162.6 78.5 164.2 87 Z"/><path d="M165.2 87 Q166.6 79.8 167.2 74.0 Q167.4 80.5 168.3 87 Z"/><path d="M168.6 87 Q170.1 77.5 170.9 69.7 Q170.9 78.3 171.7 87 Z"/><path d="M171.3 87 Q172.4 77.1 172.7 68.9 Q173.2 78.0 174.2 87 Z"/><path d="M174.4 87 Q176.2 79.7 177.4 73.7 Q176.8 80.4 177.3 87 Z"/><path d="M178.0 87 Q179.1 78.0 179.5 70.7 Q179.8 78.8 180.6 87 Z"/><path d="M181.5 87 Q183.3 79.4 184.4 73.2 Q183.9 80.1 184.4 87 Z"/><path d="M183.0 87 Q183.9 79.0 183.8 72.4 Q184.6 79.7 185.9 87 Z"/><path d="M186.2 87 Q188.5 79.6 190.4 73.5 Q189.0 80.3 189.1 87 Z"/><path d="M188.8 87 Q190.4 77.4 191.6 69.5 Q191.0 78.3 191.3 87 Z"/><path d="M191.6 87 Q191.8 77.6 190.9 70.0 Q192.6 78.5 194.2 87 Z"/><path d="M195.2 87 Q196.6 79.8 197.2 74.0 Q197.4 80.5 198.3 87 Z"/><path d="M198.6 87 Q200.1 77.5 200.9 69.7 Q200.9 78.3 201.7 87 Z"/><path d="M201.3 87 Q202.4 77.1 202.7 68.9 Q203.2 78.0 204.2 87 Z"/><path d="M204.4 87 Q206.2 79.7 207.4 73.7 Q206.8 80.4 207.3 87 Z"/><path d="M208.0 87 Q209.1 78.0 209.5 70.7 Q209.8 78.8 210.6 87 Z"/><path d="M211.5 87 Q213.3 79.4 214.4 73.2 Q213.9 80.1 214.4 87 Z"/><path d="M213.0 87 Q213.9 79.0 213.8 72.4 Q214.6 79.7 215.9 87 Z"/><path d="M216.2 87 Q218.5 79.6 220.4 73.5 Q219.0 80.3 219.1 87 Z"/><path d="M218.8 87 Q220.4 77.4 221.6 69.5 Q221.0 78.3 221.3 87 Z"/><path d="M221.6 87 Q221.8 77.6 220.9 70.0 Q222.6 78.5 224.2 87 Z"/><path d="M225.2 87 Q226.6 79.8 227.2 74.0 Q227.4 80.5 228.3 87 Z"/><path d="M228.6 87 Q230.1 77.5 230.9 69.7 Q230.9 78.3 231.7 87 Z"/><path d="M231.3 87 Q232.4 77.1 232.7 68.9 Q233.2 78.0 234.2 87 Z"/><path d="M234.4 87 Q236.2 79.7 237.4 73.7 Q236.8 80.4 237.3 87 Z"/><path d="M238.0 87 Q239.1 78.0 239.5 70.7 Q239.8 78.8 240.6 87 Z"/><path d="M241.5 87 Q243.3 79.4 244.4 73.2 Q243.9 80.1 244.4 87 Z"/><path d="M243.0 87 Q243.9 79.0 243.8 72.4 Q244.6 79.7 245.9 87 Z"/><path d="M246.2 87 Q248.5 79.6 250.4 73.5 Q249.0 80.3 249.1 87 Z"/><path d="M248.8 87 Q250.4 77.4 251.6 69.5 Q251.0 78.3 251.3 87 Z"/><path d="M251.6 87 Q251.8 77.6 250.9 70.0 Q252.6 78.5 254.2 87 Z"/><path d="M255.2 87 Q256.6 79.8 257.2 74.0 Q257.4 80.5 258.3 87 Z"/><path d="M258.6 87 Q260.1 77.5 260.9 69.7 Q260.9 78.3 261.7 87 Z"/><path d="M261.3 87 Q262.4 77.1 262.7 68.9 Q263.2 78.0 264.2 87 Z"/><path d="M264.4 87 Q266.2 79.7 267.4 73.7 Q266.8 80.4 267.3 87 Z"/><path d="M268.0 87 Q269.1 78.0 269.5 70.7 Q269.8 78.8 270.6 87 Z"/><path d="M271.5 87 Q273.3 79.4 274.4 73.2 Q273.9 80.1 274.4 87 Z"/></g></g></g></g></g></g><g transform="translate(-60 2.8)"><g fill="currentColor">
         
@@ -197,6 +197,49 @@ table.mt{width:100%;border-collapse:collapse;font-size:15px}
   </section>
 </div>
 <div class="wrap plist" id="v-prod" hidden></div>
+<style>
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.upl{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--deep);color:#fff;font-weight:600;cursor:pointer}
+.upl input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.filt{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.filt button{min-height:36px;font-size:14px;background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:0 14px}
+.filt button[aria-pressed=true]{background:var(--grass);border-color:var(--grass);color:#fff}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gcard{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgb(0 0 0/.08);text-align:start;padding:0;color:var(--ink);font-weight:400;display:block;width:100%}
+.gcard .ph{position:relative;aspect-ratio:1;background:var(--soft)}
+.gcard img{width:100%;height:100%;object-fit:cover;display:block}
+.gtag{position:absolute;left:8px;top:8px;background:var(--acc);color:var(--onacc);font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px}
+.gtag.before{background:#e9eef5;color:#1d3557}.gtag.after{background:var(--grass);color:#fff}
+.gcard .gb{padding:8px 10px 10px}
+.gcard small{color:var(--mute);font-size:12px}
+.gcard p{margin:2px 0 0;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gempty{grid-column:1/-1;text-align:center;color:var(--mute);padding:30px 10px}
+.modal{position:fixed;inset:0;z-index:60;background:rgb(0 0 0/.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:600px){.modal{align-items:center}.sheet{border-radius:18px}}
+.sheet h2{font-size:26px;margin-bottom:10px}
+.sheet label{display:grid;gap:4px;font-size:14px;color:var(--mute);margin-bottom:10px}
+.sheet input,.sheet select,.sheet textarea{min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px 10px;width:100%;font:inherit;font-size:16px}
+.sheet textarea{min-height:90px;resize:vertical}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sheet .when{font-weight:600;color:var(--grass);margin:0 0 10px}
+.sbtns{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:6px}
+.sbtns div{display:flex;gap:10px;margin-left:auto}
+.del{background:transparent;color:#c0392b;border:2px solid #c0392b55}
+.del.sure{background:#c0392b;color:#fff}
+.thumbs{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
+.big{width:100%;max-height:60vh;object-fit:contain;border-radius:12px;background:#000;display:block;margin-bottom:10px}
+</style>
+<div class="wrap plist mx" id="v-gal" hidden>
+  <section class="pc">
+    <div class="gtop"><h2>Gallery</h2><label class="upl">+ Add photos<input type="file" id="gFile" accept="image/*" multiple></label></div>
+    <p class="sub" style="margin:6px 0 0">Before-and-after shots of the lawn. Saved on this phone only.</p>
+    <div class="filt" id="gFilt"></div>
+  </section>
+  <div class="gal" id="gGrid"></div>
+</div>
+<div class="modal" id="modal" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <main class="wrap" id="v-cal">
   <section class="next" id="next" aria-live="polite"></section>
 
@@ -236,25 +279,43 @@ table.mt{width:100%;border-collapse:collapse;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{background:var(--soft);border-radius:999px;padding:2px 10px;font-size:14px}
 .chip.g{background:var(--acc);color:var(--onacc)}
-.tick{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--grass);font-size:22px;padding:0}
-.tick[aria-pressed=true]{background:var(--grass);border-color:var(--grass);color:#fff}
+.tick{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--mute);opacity:.75;font-size:22px;padding:0}
+.tick[aria-pressed=true]{background:var(--grass);border-color:var(--grass);color:#fff;opacity:1}
 .ev .n{font-size:13px;color:var(--mute);margin-top:4px}
 .ev .wa{font-size:13px;color:var(--water);margin-top:4px}
 </style>
   <section class="year">
-    <h2>The year ahead</h2>
+<style>
+.yh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 10px}
+.yh h2{font-size:clamp(24px,7vw,30px)}
+.yh h2{margin:0}
+.addbtn{background:var(--acc);color:var(--onacc);min-height:40px;padding:0 12px;font-size:14px;flex:none;white-space:nowrap}
+.mon summary h3 .star{color:#f2b705;font-size:.85em;margin-left:6px;text-align:start}
+.mon[open] summary h3 .star{display:none}
+.ev.cust{grid-template-columns:44px 64px minmax(0,1fr) 40px}
+.ev.cust b{font-weight:600}
+.ev.cust b::before{content:'\2605';color:#f2b705;margin-right:5px}
+.edit{width:40px;height:40px;padding:0;background:transparent;color:var(--mute);font-size:18px;border:2px solid var(--line);border-radius:10px}
+</style>
+    <div class="yh"><h2>The year ahead</h2><button class="addbtn" id="addEv">+ Add to calendar</button></div>
     <div id="list"></div>
   </section>
 
 <style>
 .rules{background:var(--deep);color:rgb(255 255 255/.9);margin:10px -16px 0;padding:22px 16px 40px}
-.rules h2{font-size:26px;color:var(--acc);margin-bottom:8px}
+.rules h2{font-size:26px;color:var(--acc);margin:0}
+.rules summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
+.rules summary::-webkit-details-marker{display:none}
+.rules .tipn{font-size:14px;color:rgb(255 255 255/.75);display:flex;align-items:center;gap:6px}
+.rules .tipn::after{content:'\25BE';font-size:18px;transition:transform .2s}
+.rules[open] .tipn::after{transform:rotate(180deg)}
+.rules[open] summary{margin-bottom:8px}
 .rules ul{padding-left:18px;margin:0 0 12px}
 .rules a{color:var(--acc)}
 .rules small{color:#b9d0b4}
 </style>
-  <section class="rules">
-    <h2>Every time</h2>
+  <details class="rules">
+    <summary><h2>Every time</h2><span class="tipn">Tips</span></summary>
     <ul>
       <li>Apply at least 6 h after mowing, on a day no hotter than 25°C.</li>
       <li>No mowing for 24 h after applying.</li>
@@ -263,7 +324,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:15px}
       <li>Liquid Boost: the product page gives no rate, so go by the label.</li>
     </ul>
     <small>Schedule from the <a href="https://www.newzealandlawnaddicts.com/application-guide/">NZLA application guide</a>. Week 1 = your first treatment day of the month, Week 2 the second, and so on.</small>
-  </section>
+  </details>
 </main>
 
 <script>
@@ -411,7 +472,7 @@ function applyPal(){
 }
 function initSW(){if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
 // ---- Update banner: bump APP_VERSION here and in version.json with every release ----
-const APP_VERSION='9';
+const APP_VERSION='11';
 async function checkUpdate(){
   try{
     const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
@@ -441,11 +502,14 @@ function render(){
     <button class="btn" data-done="${nx.id}">Mark as done</button>`;
   }else $('next').innerHTML='<h2>All done</h2>';
   const months=[];ev.forEach(e=>{const key=e.y+'-'+e.m;let g=months.find(x=>x.key===key);if(!g)months.push(g={key,y:e.y,m:e.m,ev:[]});g.ev.push(e)});
+  months.forEach(g=>{g.cu=cust.filter(c=>c.y===g.y&&c.m===g.m).map(c=>({...c,cust:true,d:nth(c.y,c.m,c.dow,c.wk)}))});
   if(!openM)openM=new Set(months.slice(0,2).map(g=>g.key));
   $('list').innerHTML=months.map(g=>{
     const weeks=[];for(let wk=1;wk<=4;wk++){const d=nth(g.y,g.m,+st.wd,wk);weeks.push(g.ev.find(e=>e.wk===wk)||{rest:true,wk,d})}
-    const nT=g.ev.length,nR=weeks.filter(x=>x.rest).length,nD=g.ev.filter(e=>done.has(e.id)).length;
-    return`<details class="mon" data-key="${g.key}"${openM.has(g.key)?' open':''}><summary><h3>${MON[g.m]} ${g.y}</h3><span>${nT} treatment${nT>1?'s':''}${nR?' · '+nR+' rest':''}${nD?' · '+nD+' done':''}</span></summary>${weeks.map(e=>{
+    const nT=g.ev.length,nR=weeks.filter(x=>x.rest).length,nD=g.ev.filter(e=>done.has(e.id)).length,nC=g.cu.length;
+    const rows=[...weeks,...g.cu].sort((a,b)=>a.d-b.d||(a.cust?1:0)-(b.cust?1:0));
+    return`<details class="mon" data-key="${g.key}"${openM.has(g.key)?' open':''}><summary><h3>${MON[g.m]} ${g.y}${nC?'<span class="star" aria-label="Has your own entries">\u2605</span>':''}</h3><span>${nT} treatment${nT>1?'s':''}${nR?' · '+nR+' rest':''}${nC?' · '+nC+' added':''}${nD?' · '+nD+' done':''}</span></summary>${rows.map(e=>{
+      if(e.cust)return`<div class="ev cust${e.done?' done':''}"><button class="tick" aria-pressed="${!!e.done}" data-cdone="${e.id}" aria-label="Done ${esc(e.name)}">✓</button><div class="d">${fmt(e.d).split(' ').slice(0,2).join(' ')}<small>Wk ${e.wk}</small></div><div><b>${esc(e.name)}</b>${e.desc?`<div class="n">${esc(e.desc)}</div>`:''}</div><button class="edit" data-cedit="${e.id}" aria-label="Edit ${esc(e.name)}">✎</button></div>`;
       if(e.rest)return`<div class="ev rest${e.d<t0?' gone':''}"><span class="tick rst" aria-hidden="true">–</span><div class="d">${fmt(e.d).split(' ').slice(0,2).join(' ')}<small>Wk ${e.wk}</small></div><div><b>Rest week</b><div class="n">No products. Just mow and water as normal.</div></div></div>`;
       const w=water(e.ks),dn=done.has(e.id);
       return`<div class="ev${dn?' done':''}${e.d<t0?' past':''}">
@@ -456,6 +520,104 @@ function render(){
       <div class="wa">${w.at===null?'No watering in':w.at===0?'Water in straight away · '+w.amt:'Water after 6 h, within 24 h · '+w.amt}</div></div>
     </div>`}).join('')}</details>`}).join('');
 }
+let cust=load('lawn.custom',[]);
+const saveCust=()=>save('lawn.custom',cust);
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function openModal(html){$('sheet').innerHTML=html;$('modal').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('sheet').querySelector('input,textarea,select')?.focus({preventScroll:true}),50)}
+function closeModal(){$('modal').hidden=true;$('sheet').innerHTML='';document.body.style.overflow=''}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeModal()});
+function eventForm(c){
+  const t=new Date(),ms=[];for(let i=0;i<13;i++){const m=(t.getMonth()+i)%12,y=t.getFullYear()+Math.floor((t.getMonth()+i)/12);ms.push([y,m])}
+  const sel=c?c.y+'-'+c.m:ms[0].join('-');
+  openModal(`<h2>${c?'Edit entry':'Add to calendar'}</h2>
+  <label>Name<input id="cName" maxlength="60" placeholder="e.g. Scarify the back lawn" value="${c?esc(c.name):''}"></label>
+  <div class="g3">
+    <label>Month<select id="cMon">${ms.map(([y,m])=>`<option value="${y}-${m}"${y+'-'+m===sel?' selected':''}>${MON[m].slice(0,3)} ${y}</option>`).join('')}</select></label>
+    <label>Week<select id="cWk">${[1,2,3,4].map(w=>`<option value="${w}"${(c?c.wk:1)===w?' selected':''}>Week ${w}</option>`).join('')}</select></label>
+    <label>Day<select id="cDow">${DAYS.map((d,i)=>`<option value="${i}"${(c?c.dow:+st.wd)===i?' selected':''}>${d.slice(0,3)}</option>`).join('')}</select></label>
+  </div>
+  <p class="when" id="cWhen"></p>
+  <label>Description<textarea id="cDesc" maxlength="400" placeholder="Optional notes">${c?esc(c.desc||''):''}</textarea></label>
+  <div class="sbtns">${c?`<button class="btn del" id="cDel" data-id="${c.id}">Delete</button>`:''}<div><button class="btn alt" data-close>Cancel</button><button class="btn" id="cSave" data-id="${c?c.id:''}">Save</button></div></div>`);
+  const upd=()=>{const [y,m]=$('cMon').value.split('-').map(Number);$('cWhen').textContent=fmt(nth(y,m,+$('cDow').value,+$('cWk').value))+' '+y};
+  ['cMon','cWk','cDow'].forEach(i=>$(i).addEventListener('change',upd));upd();
+}
+$('sheet').addEventListener('click',e=>{
+  const t=e.target;
+  if(t.id==='cSave'){
+    const name=$('cName').value.trim();if(!name){$('cName').focus();$('cName').style.borderColor='#c0392b';return}
+    const [y,m]=$('cMon').value.split('-').map(Number),rec={name,y,m,wk:+$('cWk').value,dow:+$('cDow').value,desc:$('cDesc').value.trim()};
+    const i=cust.findIndex(c=>c.id===t.dataset.id);
+    if(i>=0)cust[i]={...cust[i],...rec};else cust.push({id:'c'+Date.now().toString(36),done:false,...rec});
+    saveCust();openM?.add(y+'-'+m);closeModal();render();
+  }
+  if(t.id==='cDel'){if(!t.classList.contains('sure')){t.classList.add('sure');t.textContent='Tap again to delete';return}
+    cust=cust.filter(c=>c.id!==t.dataset.id);saveCust();closeModal();render()}
+});
+$('addEv').addEventListener('click',()=>eventForm(null));
+document.addEventListener('click',e=>{
+  const cd=e.target.closest('[data-cdone]');if(cd){const c=cust.find(x=>x.id===cd.dataset.cdone);if(c){c.done=!c.done;saveCust();render()}return}
+  const ce=e.target.closest('[data-cedit]');if(ce){const c=cust.find(x=>x.id===ce.dataset.cedit);if(c)eventForm(c);return}
+});
+
+// ---- Gallery: photos kept in this phone's browser storage (IndexedDB) ----
+let gFilter='all',gUrls=[];
+function gdb(){return new Promise((res,rej)=>{const r=indexedDB.open('dklc',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function gTx(mode,fn){const db=await gdb();return new Promise((res,rej)=>{const tx=db.transaction('photos',mode),st_=tx.objectStore('photos');const out=fn(st_);tx.oncomplete=()=>res(out&&out.result!==undefined?out.result:out);tx.onerror=()=>rej(tx.error)})}
+const gAll=()=>gTx('readonly',s=>s.getAll()),gPut=p=>gTx('readwrite',s=>s.put(p)),gDel=id=>gTx('readwrite',s=>s.delete(id));
+async function shrink(file){
+  try{const bmp=await createImageBitmap(file),k=Math.min(1,1600/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');
+    c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.82))}catch(e){return file}
+}
+const tagName=p=>p.tag==='custom'?(p.custom||'Other'):p.tag==='before'?'Before':'After';
+async function renderGallery(){
+  let list=[];try{list=(await gAll()).sort((a,b)=>b.ts-a.ts)}catch(e){$('gGrid').innerHTML='<p class="gempty">Photos can\u2019t be saved in this browser.</p>';return}
+  const customs=[...new Set(list.filter(p=>p.tag==='custom').map(tagName))];
+  $('gFilt').innerHTML=[['all','All'],['before','Before'],['after','After'],...customs.map(c=>['c:'+c,c])].map(([k,n])=>`<button data-gf="${esc(k)}" aria-pressed="${gFilter===k}">${esc(n)}</button>`).join('');
+  const shown=list.filter(p=>gFilter==='all'||p.tag===gFilter||(gFilter.startsWith('c:')&&p.tag==='custom'&&tagName(p)===gFilter.slice(2)));
+  gUrls.forEach(u=>URL.revokeObjectURL(u));gUrls=[];
+  $('gGrid').innerHTML=shown.length?shown.map(p=>{const u=URL.createObjectURL(p.blob);gUrls.push(u);
+    return`<button class="gcard" data-gid="${p.id}"><div class="ph"><img src="${u}" alt="${esc(tagName(p))} photo" loading="lazy"><span class="gtag ${p.tag}">${esc(tagName(p))}</span></div><div class="gb"><small>${new Date(p.ts).toLocaleDateString('en-NZ',{day:'numeric',month:'short',year:'numeric'})}</small>${p.desc?`<p>${esc(p.desc)}</p>`:''}</div></button>`}).join('')
+    :`<p class="gempty">${list.length?'No photos with this tag.':'No photos yet. Tap \u201cAdd photos\u201d to start your before-and-after.'}</p>`;
+}
+function tagFields(p){
+  const t=p?.tag||'before';
+  return`<label>Tag</label><div class="seg3" id="gTag" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:-6px 0 10px">${[['before','Before'],['after','After'],['custom','Custom']].map(([k,n])=>`<button data-gt="${k}" aria-checked="${t===k}">${n}</button>`).join('')}</div>
+  <label id="gCustL"${t==='custom'?'':' hidden'}>Custom tag<input id="gCust" maxlength="24" placeholder="e.g. Week 3, Back lawn" value="${p?.custom?esc(p.custom):''}"></label>
+  <label>Description<textarea id="gDesc" maxlength="400" placeholder="What did you do, how\u2019s it looking?">${p?.desc?esc(p.desc):''}</textarea></label>`;
+}
+const curTag=()=>$('sheet').querySelector('[data-gt][aria-checked=true]')?.dataset.gt||'before';
+let pending=[];
+$('gFile').addEventListener('change',async e=>{
+  const files=[...e.target.files];e.target.value='';if(!files.length)return;
+  pending=await Promise.all(files.map(shrink));
+  const urls=pending.map(b=>URL.createObjectURL(b));
+  openModal(`<h2>${pending.length>1?pending.length+' new photos':'New photo'}</h2><div class="thumbs">${urls.map(u=>`<img src="${u}" alt="">`).join('')}</div>${tagFields(null)}
+  <div class="sbtns"><div><button class="btn alt" data-close>Cancel</button><button class="btn" id="gSaveNew">Save</button></div></div>`);
+});
+$('sheet').addEventListener('click',async e=>{
+  const t=e.target,gt=t.closest('[data-gt]');
+  if(gt){$('sheet').querySelectorAll('[data-gt]').forEach(b=>b.setAttribute('aria-checked',b===gt));$('gCustL').hidden=gt.dataset.gt!=='custom';if(gt.dataset.gt==='custom')$('gCust').focus();return}
+  const meta=()=>({tag:curTag(),custom:curTag()==='custom'?$('gCust').value.trim():'',desc:$('gDesc').value.trim()});
+  if(t.id==='gSaveNew'){t.disabled=true;const m=meta(),now=Date.now();
+    try{for(let i=0;i<pending.length;i++)await gPut({id:'p'+(now+i).toString(36)+Math.random().toString(36).slice(2,6),blob:pending[i],ts:now+i,...m})}catch(err){t.textContent='Couldn\u2019t save';return}
+    pending=[];closeModal();renderGallery()}
+  if(t.id==='gEdit'){const p=(await gAll()).find(x=>x.id===t.dataset.id);if(!p)return;
+    openModal(`<h2>Edit photo</h2>${tagFields(p)}<div class="sbtns"><div><button class="btn alt" data-close>Cancel</button><button class="btn" id="gSaveEdit" data-id="${p.id}">Save</button></div></div>`)}
+  if(t.id==='gSaveEdit'){const p=(await gAll()).find(x=>x.id===t.dataset.id);if(p){await gPut({...p,...meta()})}closeModal();renderGallery()}
+  if(t.id==='gDel'){if(!t.classList.contains('sure')){t.classList.add('sure');t.textContent='Tap again to delete';return}await gDel(t.dataset.id);closeModal();renderGallery()}
+});
+document.addEventListener('click',async e=>{
+  const f=e.target.closest('[data-gf]');if(f){gFilter=f.dataset.gf;renderGallery();return}
+  const c=e.target.closest('[data-gid]');if(!c)return;
+  const p=(await gAll()).find(x=>x.id===c.dataset.gid);if(!p)return;const u=URL.createObjectURL(p.blob);gUrls.push(u);
+  openModal(`<img class="big" src="${u}" alt="${esc(tagName(p))} photo"><span class="gtag ${p.tag}" style="position:static;display:inline-block">${esc(tagName(p))}</span> <small style="color:var(--mute)">${new Date(p.ts).toLocaleDateString('en-NZ',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</small>
+  ${p.desc?`<p style="white-space:pre-wrap">${esc(p.desc)}</p>`:''}
+  <div class="sbtns"><button class="btn del" id="gDel" data-id="${p.id}">Delete</button><div><button class="btn alt" data-close>Close</button><button class="btn" id="gEdit" data-id="${p.id}">Edit</button></div></div>`);
+});
+
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-done]');if(!b)return;
   const id=b.dataset.done;done.has(id)?done.delete(id):done.add(id);save('lawn.done',[...done]);render();
@@ -519,21 +681,21 @@ $('mTank').addEventListener('input',()=>{mx.tank=+$('mTank').value||16;saveMix()
 $('mRate').addEventListener('change',()=>{mx.rate=+$('mRate').value;saveMix();mixCalc()});
 $('mWater').addEventListener('input',()=>{mx.water=+$('mWater').value||null;saveMix();mixCalc()});
 function route(){
-  const h=location.hash,v=h==='#products'?'prod':h==='#mix'?'mix':h==='#settings'?'set':'cal';
-  ['cal','mix','prod','set'].forEach(x=>{$('v-'+x).hidden=x!==v;const t=$('t-'+x);x===v?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current')});
-  if(v==='prod')renderProducts();if(v==='mix')mixInit();
+  const h=location.hash,v=h==='#products'?'prod':h==='#mix'?'mix':h==='#settings'?'set':h==='#gallery'?'gal':'cal';
+  ['cal','mix','prod','gal','set'].forEach(x=>{$('v-'+x).hidden=x!==v;const t=$('t-'+x);x===v?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current')});
+  if(v==='prod')renderProducts();if(v==='mix')mixInit();if(v==='gal')renderGallery();
 }
 addEventListener('hashchange',route);
 // swipe left/right between tabs
-const ORDER=['#calendar','#mix','#products'];
+const ORDER=['#calendar','#mix','#products','#gallery'];
 let sx=0,sy=0,st0=0,sw=null,vEl=null,busy=false;
-const viewEl=()=>['v-cal','v-mix','v-prod','v-set'].map($).find(x=>!x.hidden);
+const viewEl=()=>['v-cal','v-mix','v-prod','v-gal','v-set'].map($).find(x=>!x.hidden);
 const curIdx=()=>{const h=location.hash||'#calendar';return h==='#settings'?-1:Math.max(0,ORDER.indexOf(h))};
 function target(dir){const i=curIdx();if(i<0)return dir>0?'#calendar':null;const j=i-dir;return j>=0&&j<ORDER.length?ORDER[j]:null}
 function enter(){const el=viewEl();if(!el)return;el.style.transition='none';el.style.transform='';el.style.opacity='0';
   requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transition='opacity .26s ease';el.style.opacity=''}))}
 addEventListener('touchstart',e=>{
-  if(busy||e.touches.length!==1||e.target.closest('.scroll,input,select'))return sw=null;
+  if(busy||!$('modal').hidden||e.touches.length!==1||e.target.closest('.scroll,input,select,textarea,.thumbs'))return sw=null;
   sx=e.touches[0].clientX;sy=e.touches[0].clientY;st0=performance.now();sw='?';vEl=viewEl();
 },{passive:true});
 addEventListener('touchmove',e=>{
