@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f8f2,#0f1a12);--card:light-dark(#fff,#18261b);--ink:light-dark(#142016,#e9f1e6);--mute:light-dark(#5a6b5c,#9db09f);--deep:#1f4d2b;--grass:#4f9d3a;--acc:#ffcf3f;--onacc:#2b2200;--blade:#8cc96a;--fig:#d8ebd0;--line:light-dark(#dde5d6,#2a3b2d);--water:light-dark(#1f6fb8,#6fb6ff);--soft:light-dark(#eaf3e3,#22382a);--waterbg:light-dark(#e8f2fb,#13283a)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f2,#0f1a12);--card:light-dark(#fff,#18261b);--ink:light-dark(#142016,#e9f1e6);--mute:light-dark(#5a6b5c,#9db09f);--deep:#1f4d2b;--grass:#4f9d3a;--acc:#ffcf3f;--onacc:#2b2200;--blade:#8cc96a;--fig:#d8ebd0;--line:light-dark(#dde5d6,#2a3b2d);--water:light-dark(#1f6fb8,#6fb6ff);--soft:light-dark(#eaf3e3,#22382a);--waterbg:light-dark(#e8f2fb,#13283a);--tagi:light-dark(#fde2dc,#4a2520);--warnbg:light-dark(#fff4cc,#3a3010)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -109,7 +109,7 @@ body{transition:padding-top .3s ease}
 .pc h2{font-size:28px}
 .pc .tag{display:inline-block;margin:6px 0 8px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--soft)}
 .pc .tag.g{background:var(--acc);color:var(--onacc)}
-.pc .tag.i{background:light-dark(#fde2dc,#4a2520)}
+.pc .tag.i{background:var(--tagi)}
 .pc .tag.w{background:var(--waterbg)}
 .pc p{margin:0 0 10px}
 .pc dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 10px;margin:0 0 10px;font-size:15px}
@@ -157,7 +157,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:15px}
 .pals i b{flex:1}
 .row button+button{margin-left:0}
 #remBtns{gap:10px}
-.warn{background:light-dark(#fff4cc,#3a3010);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
+.warn{background:var(--warnbg);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
 </style>
 <div class="wrap plist mx" id="v-mix" hidden>
   <section class="pc">
@@ -381,7 +381,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let openM=null;
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||!d.dataset.key||!openM)return;d.open?openM.add(d.dataset.key):openM.delete(d.dataset.key)},true);
 const PALS={
- lawn:{n:'Lawn',deep:'#1f4d2b',acc:'#ffcf3f',grass:'#4f9d3a',onacc:'#2b2200',blade:'#8cc96a',fig:'#d8ebd0'},
+ lawn:{n:'Lawn',deep:'#1f4d2b',acc:'#ffcf3f',grass:'#4f9d3a',onacc:'#2b2200',blade:'#8cc96a',fig:'#d8ebd0',
+   bg:['#f6f8f2','#0f1a12'],card:['#ffffff','#18261b'],ink:['#142016','#e9f1e6'],mute:['#5a6b5c','#9db09f'],line:['#dde5d6','#2a3b2d'],soft:['#eaf3e3','#22382a'],waterbg:['#e8f2fb','#13283a'],water:['#1f6fb8','#6fb6ff']},
  forest:{n:'Forest',deep:'#22392a',acc:'#d6b465',grass:'#5b8549',onacc:'#2a2008',blade:'#93b977',fig:'#dde7d4',
    bg:['#f1f4ee','#0c140f'],card:['#ffffff','#152019'],ink:['#18231b','#e4ece1'],mute:['#5a685d','#98a99b'],line:['#d8e0d3','#26352a'],soft:['#e3ecdc','#1d2e22'],waterbg:['#e4eee6','#16271d'],water:['#2f6b4f','#8fcfae']},
  earth:{n:'Earth',deep:'#4a4238',acc:'#e2b86d',grass:'#8a9a5b',onacc:'#2e2208',blade:'#a9b77b',fig:'#ebe4d8',
@@ -392,23 +393,25 @@ const PALS={
    bg:['#f4f4f4','#0e0e0e'],card:['#ffffff','#1a1a1a'],ink:['#151515','#eeeeee'],mute:['#666666','#9b9b9b'],line:['#dddddd','#2e2e2e'],soft:['#ececec','#262626'],waterbg:['#ededed','#222222'],water:['#333333','#d0d0d0']}
 };
 const TOK=['bg','card','ink','mute','line','soft','waterbg','water'];
+const curMode=()=>['light','dark'].includes(st.mode)?st.mode:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
 function applyMode(){
   // first visit: start from the phone's setting, then it's the user's choice
-  const m=['light','dark'].includes(st.mode)?st.mode:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),r=document.documentElement;
-  r.dataset.theme=m;
+  const m=curMode(),r=document.documentElement;
+  r.style.colorScheme=m;   // set on the page itself so nothing outside can override it
   document.querySelectorAll('#modes [data-mode]').forEach(b=>b.setAttribute('aria-checked',b.dataset.mode===m));
 }
 function applyPal(){
   const k0=PALS[st.pal]?st.pal:'lawn',p=PALS[k0],r=document.documentElement.style;
   for(const k of ['deep','acc','grass','onacc','blade','fig'])r.setProperty('--'+k,p[k]);
-  for(const k of TOK)p[k]?r.setProperty('--'+k,`light-dark(${p[k][0]},${p[k][1]})`):r.removeProperty('--'+k);
+  const dk=curMode()==='dark'?1:0,FB={water:['#1f6fb8','#6fb6ff'],tagi:['#fde2dc','#4a2520'],warnbg:['#fff4cc','#3a3010']};
+  for(const k of [...TOK,'tagi','warnbg']){const v=p[k]||FB[k]||PALS.lawn[k];r.setProperty('--'+k,v[dk])}
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',p.deep);
   const sw=([k,v])=>`<button role="radio" aria-checked="${k0===k}" data-pal="${k}"><i><b style="background:${v.deep}"></b><b style="background:${(v.bg||['#f6f8f2'])[0]}"></b><b style="background:${v.grass}"></b><b style="background:${v.acc}"></b></i>${v.n}</button>`;
   $('pals').innerHTML=Object.entries(PALS).map(sw).join('');
 }
 function initSW(){if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
 // ---- Update banner: bump APP_VERSION here and in version.json with every release ----
-const APP_VERSION='7';
+const APP_VERSION='9';
 async function checkUpdate(){
   try{
     const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
@@ -550,7 +553,7 @@ addEventListener('touchend',e=>{
 addEventListener('touchcancel',()=>{if(vEl){vEl.style.transition='transform .2s';vEl.style.transform='';vEl.style.opacity=''}sw=null});
 addEventListener('claude:export',e=>e.detail.setRows('#list',events().map(v=>({Date:fmt(v.d),Week:v.wk,Products:v.ks.map(k=>P[k].n).join(', '),Watering:water(v.ks).s.join(' '),Done:done.has(v.id)?'Yes':''}))));
 applyMode();applyPal();render();route();initSW();checkUpdate();
-$('modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;st.mode=b.dataset.mode;save('lawn.settings',st);applyMode()});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;st.mode=b.dataset.mode;save('lawn.settings',st);applyMode();applyPal()});
 $('pals').addEventListener('click',e=>{const b=e.target.closest('[data-pal]');if(!b)return;st.pal=b.dataset.pal;save('lawn.settings',st);applyPal()});
 try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector('.mower').pauseAnimations()}catch(e){}
 }
